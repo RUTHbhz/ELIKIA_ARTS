@@ -361,23 +361,25 @@
 
 /* Manifesto & Preview Polish */
 .manifesto {
-    margin-top: var(--spacing-xl);
+    margin-top: 1.5rem;
+    padding-top: 2.25rem;
+    padding-bottom: 1.5rem;
 }
 
 .manifesto-grid {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
-    gap: 4rem;
+    gap: 2.25rem;
     align-items: flex-start;
 }
 
 .manifesto-image-container {
     position: relative;
-    height: 500px;
-    padding: 1rem;
+    height: 340px;
+    padding: 0.7rem;
     background: var(--color-bg-light);
     border: 1px solid var(--color-border);
-    box-shadow: 10px 10px 0 rgba(105, 198, 242, 0.35);
+    box-shadow: 8px 8px 0 rgba(105, 198, 242, 0.35);
 }
 
 .manifesto-image-container img {
@@ -387,18 +389,25 @@
 }
 
 .manifesto-text h2 {
-    font-size: clamp(2.2rem, 8vw, 4rem);
+    font-size: clamp(1.9rem, 4vw, 2.7rem);
     line-height: 1;
-    margin-bottom: 2.5rem;
+    margin-bottom: 1.15rem;
     color: var(--color-primary);
 }
 
 .highlight {
-    font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+    font-size: clamp(1.05rem, 1.8vw, 1.28rem);
     border-left: 2px solid var(--ciel);
-    padding-left: 1.4rem;
-    margin-bottom: 2rem;
-    font-weight: 300;
+    padding-left: 1rem;
+    margin-bottom: 0.9rem;
+    font-weight: 400;
+    line-height: 1.45;
+}
+
+.manifesto-text > p:last-of-type {
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--color-text-secondary);
 }
 
 .section-header {
@@ -420,15 +429,28 @@
     margin-top: 2rem;
 }
 
+section.home-gallery-preview {
+    padding-bottom: 1.15rem;
+}
+
+section.home-artists-preview {
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+section.home-journal-preview {
+    padding-top: 1rem;
+}
+
 .manifesto-stats {
     display: flex;
-    gap: 2.5rem;
-    margin-top: 2rem;
+    gap: 1.75rem;
+    margin-top: 1.25rem;
 }
 
 .stat-item span {
     display: block;
-    font-size: 2.8rem;
+    font-size: 2.1rem;
     line-height: 1;
 }
 
@@ -633,40 +655,72 @@
 }
 
 .gallery-invite {
-    margin: 0 5% var(--spacing-lg);
-    padding: var(--spacing-lg) 8%;
+    margin: 0.5rem 5% 0.75rem;
+    padding: 0;
+    background: transparent;
+}
+
+.gallery-invite-plate {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 2rem;
+    align-items: end;
+    padding: 1.6rem 1.8rem 1.5rem;
     background: var(--color-accent);
     color: var(--ivoire);
-    text-align: left;
+    border-top: 3px solid var(--ciel);
+    box-shadow: 12px 12px 0 rgba(105, 198, 242, 0.22);
 }
 
 .gallery-invite h2 {
-    font-size: clamp(2.6rem, 6vw, 4.5rem);
-    max-width: 12ch;
-    line-height: 0.95;
-    margin: 0.75rem 0 1rem;
+    max-width: 14ch;
+    margin: 0.35rem 0 0;
+    font-size: clamp(2rem, 4.2vw, 3.15rem);
+    line-height: 0.92;
+    color: var(--ivoire);
 }
 
 .gallery-invite .eyebrow {
     color: var(--ciel);
 }
 
-.gallery-invite p {
-    max-width: 32rem;
+.gallery-invite-aside {
+    padding-left: 1.5rem;
+    border-left: 1px solid rgba(201, 221, 240, 0.32);
+}
+
+.gallery-invite-aside p {
+    max-width: 22rem;
+    margin: 0 0 1rem;
     color: var(--aile);
-    margin-bottom: 1.75rem;
+    font-size: 1.02rem;
+    line-height: 1.5;
 }
 
-.gallery-invite .btn-primary {
-    background: var(--ciel);
-    color: var(--encre);
-    border-color: var(--ciel);
-}
-
-.gallery-invite .btn-primary:hover {
-    background: transparent;
+.gallery-invite-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px solid var(--ciel);
     color: var(--ciel);
-    border-color: var(--ciel);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.gallery-invite-link::after {
+    content: "\2192";
+}
+
+.gallery-invite-link:hover {
+    color: var(--ivoire);
+    border-bottom-color: var(--ivoire);
+}
+
+.dark-theme .gallery-invite-plate {
+    background: #14303C;
 }
 
 @media (max-width: 767px) {
@@ -731,7 +785,20 @@
 
     .gallery-invite {
         margin: 0;
-        padding: 2.5rem 1.25rem;
+    }
+
+    .gallery-invite-plate {
+        grid-template-columns: 1fr;
+        gap: 1.15rem;
+        padding: 1.35rem 1.15rem 1.25rem;
+        box-shadow: 0 8px 0 rgba(105, 198, 242, 0.22);
+    }
+
+    .gallery-invite-aside {
+        padding-left: 0;
+        padding-top: 0.9rem;
+        border-left: none;
+        border-top: 1px solid rgba(201, 221, 240, 0.32);
     }
 
     .btn-luxury-primary,

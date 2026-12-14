@@ -223,10 +223,16 @@ const Home = () => {
             </section>
 
             <section className="gallery-invite">
-                <p className="eyebrow">{copy.inviteKicker}</p>
-                <h2 className="serif">{copy.inviteTitle}</h2>
-                <p>{copy.inviteText}</p>
-                <Link to="/gallery" className="btn btn-primary">{copy.inviteCta}</Link>
+                <div className="gallery-invite-plate">
+                    <div>
+                        <p className="eyebrow">{copy.inviteKicker}</p>
+                        <h2 className="serif">{copy.inviteTitle}</h2>
+                    </div>
+                    <div className="gallery-invite-aside">
+                        <p>{copy.inviteText}</p>
+                        <Link to="/gallery" className="gallery-invite-link">{copy.inviteCta}</Link>
+                    </div>
+                </div>
             </section>
 
             <ContactSection />

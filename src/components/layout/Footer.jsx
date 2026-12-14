@@ -47,6 +47,7 @@ const Footer = () => {
             </div>
             <div className="footer-bottom">
                 <p>&copy; {new Date().getFullYear()} {copy.rights}</p>
+                <p>{site?.addressLine1 || 'Goma, Nord-Kivu'}</p>
             </div>
         </footer>
     );

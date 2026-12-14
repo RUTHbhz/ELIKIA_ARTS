@@ -84,7 +84,7 @@ const ContactSection = () => {
                     )}
                     <div className="input-group">
                         <label htmlFor="contact-message">{copy.message}</label>
-                        <textarea id="contact-message" name="message" rows="5" value={form.message} onChange={onChange} required />
+                        <textarea id="contact-message" name="message" rows="4" value={form.message} onChange={onChange} required />
                     </div>
                     <button className="btn btn-primary btn-block" type="submit" disabled={status === 'sending'}>
                         {status === 'sending' ? copy.sending : copy.send}

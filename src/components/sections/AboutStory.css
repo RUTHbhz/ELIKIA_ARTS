@@ -2,6 +2,19 @@
     position: relative;
 }
 
+.atelier section {
+    padding-top: 1.6rem;
+    padding-bottom: 1.6rem;
+}
+
+.atelier section.atelier-pair {
+    padding-bottom: 3.4rem;
+}
+
+.atelier section.atelier-band {
+    padding-top: 3.4rem;
+}
+
 .atelier::before {
     content: '';
     display: block;
@@ -35,14 +48,14 @@
 }
 
 .atelier-index {
-    font-size: clamp(3.2rem, 7vw, 5.5rem);
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
 }
 
 .atelier-lead {
-    max-width: 18em;
+    max-width: 38rem;
     margin: 0;
-    font-size: clamp(1.55rem, 2.8vw, 2.35rem);
-    line-height: 1.28;
+    font-size: clamp(1.12rem, 1.8vw, 1.4rem);
+    line-height: 1.5;
     font-weight: 500;
     color: var(--color-text-primary);
 }
@@ -56,23 +69,23 @@
 .atelier-card {
     position: relative;
     min-width: 0;
-    padding: 1.6rem 1.5rem 1.7rem;
+    padding: 1.15rem 1.2rem 1.2rem;
     background: var(--color-bg-light);
     border: 1px solid var(--color-border);
-    box-shadow: 10px 10px 0 rgba(105, 198, 242, 0.28);
+    box-shadow: 8px 8px 0 rgba(105, 198, 242, 0.28);
     overflow: hidden;
 }
 
 .atelier-num {
     display: block;
-    margin-bottom: 0.8rem;
-    font-size: clamp(2.4rem, 4vw, 3.4rem);
+    margin-bottom: 0.45rem;
+    font-size: clamp(1.8rem, 3vw, 2.4rem);
 }
 
 .atelier-card h2,
 .atelier-band h2 {
-    margin: 0 0 0.75rem;
-    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    margin: 0 0 0.45rem;
+    font-size: clamp(1.45rem, 2.2vw, 1.9rem);
     font-weight: 500;
     line-height: 1;
 }
@@ -80,8 +93,8 @@
 .atelier-card p {
     margin: 0;
     color: var(--color-text-secondary);
-    font-size: 1.05rem;
-    line-height: 1.7;
+    font-size: 0.95rem;
+    line-height: 1.55;
 }
 
 .atelier-band {
@@ -96,7 +109,7 @@
 .atelier-band-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: clamp(2rem, 5vw, 4.5rem);
+    gap: clamp(1.25rem, 3vw, 2.5rem);
 }
 
 .atelier-band h2 {
@@ -116,11 +129,11 @@
     grid-template-columns: 2.4rem minmax(0, 1fr);
     gap: 0.75rem;
     align-items: baseline;
-    padding: 0.9rem 0;
+    padding: 0.55rem 0;
     border-bottom: 1px solid rgba(201, 221, 240, 0.28);
     color: var(--aile);
-    font-size: 1.05rem;
-    line-height: 1.45;
+    font-size: 0.95rem;
+    line-height: 1.4;
 }
 
 .atelier-band li::before {
@@ -136,8 +149,8 @@
 
 .atelier-vow {
     margin: 0;
-    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
-    line-height: 1.3;
+    font-size: clamp(1.2rem, 2.2vw, 1.65rem);
+    line-height: 1.4;
     font-style: italic;
     font-weight: 500;
     color: var(--color-text-primary);
@@ -162,10 +175,10 @@
 
 @media (max-width: 480px) {
     .atelier-index {
-        font-size: 2.6rem;
+        font-size: 2.1rem;
     }
 
     .atelier-lead {
-        font-size: 1.35rem;
+        font-size: 1.12rem;
     }
 }
