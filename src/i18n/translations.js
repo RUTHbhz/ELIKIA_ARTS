@@ -50,9 +50,10 @@ export const translations = {
             inviteCta: "Découvrir la galerie"
         },
         gallery: {
-            kicker: "Catalogue",
-            title: "Nos œuvres",
-            text: "Titre, artiste, technique et dimensions. Chaque tableau a sa fiche.",
+            kicker: "Salle",
+            title: "La galerie",
+            text: "Les tableaux sont accrochés ici. Choisissez une matière pour ne regarder que celles qui vous retiennent.",
+            material: "Matière",
             search: "Rechercher une œuvre ou un artiste",
             all: "Toutes",
             empty: "Aucune œuvre ne correspond à cette recherche.",
@@ -138,6 +139,8 @@ export const translations = {
             copied: "Lien copié",
             authenticity: "Chaque œuvre est présentée par le collectif.",
             missing: "Œuvre introuvable.",
+            sold: "Vendue",
+            exhibited: "Exposée",
             expand: "Voir en plein écran"
         },
         footer: {
@@ -199,9 +202,10 @@ export const translations = {
             inviteCta: "Enter the gallery"
         },
         gallery: {
-            kicker: "Catalogue",
-            title: "The works",
-            text: "Title, artist, technique and dimensions. Each painting has its own page.",
+            kicker: "Room",
+            title: "The gallery",
+            text: "The paintings hang here. Choose a material to look only at the ones that hold you.",
+            material: "Material",
             search: "Search a work or an artist",
             all: "All",
             empty: "No work matches this search.",
@@ -287,6 +291,8 @@ export const translations = {
             copied: "Link copied",
             authenticity: "Each work is presented by the collective.",
             missing: "Work not found.",
+            sold: "Sold",
+            exhibited: "On view",
             expand: "View full screen"
         },
         footer: {

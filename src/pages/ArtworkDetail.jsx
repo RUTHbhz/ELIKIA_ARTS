@@ -55,35 +55,30 @@ const ArtworkDetail = () => {
 
                 <div className="detail-info-section">
                     <header className="info-header">
-                        <p className="artist-tag">{art.artist}</p>
+                        <p className="eyebrow">{art.artist}</p>
                         <h1 className="serif">{art.title}</h1>
                         {art.price ? <div className="price-tag serif">{art.price} $</div> : null}
-                        {art.status === 'sold' ? <p className="artist-tag">Vendue</p> : null}
-                        {art.status === 'exhibited' ? <p className="artist-tag">Exposée</p> : null}
+                        {art.status === 'sold' ? <p className="work-status">{copy.sold}</p> : null}
+                        {art.status === 'exhibited' ? <p className="work-status">{copy.exhibited}</p> : null}
                     </header>
 
                     <div className="info-body">
-                        {art.description && (
-                            <div className="story-section">
-                                <h3 className="serif">{copy.story}</h3>
-                                <p>{art.description}</p>
-                            </div>
-                        )}
+                        {art.description && <p className="detail-lead">{art.description}</p>}
 
-                        <div className="specs-section">
-                            <div className="spec-item">
-                                <span>{copy.technique}</span>
-                                <p>{art.technique || '—'}</p>
+                        <dl className="wall-label">
+                            <div>
+                                <dt>{copy.technique}</dt>
+                                <dd>{art.technique || '—'}</dd>
                             </div>
-                            <div className="spec-item">
-                                <span>{copy.dimensions}</span>
-                                <p>{art.dimensions || '—'}</p>
+                            <div>
+                                <dt>{copy.dimensions}</dt>
+                                <dd>{art.dimensions || '—'}</dd>
                             </div>
-                            <div className="spec-item">
-                                <span>{copy.year}</span>
-                                <p>{art.year || '—'}</p>
+                            <div>
+                                <dt>{copy.year}</dt>
+                                <dd>{art.year || '—'}</dd>
                             </div>
-                        </div>
+                        </dl>
 
                         <div className="order-actions">
                             <button

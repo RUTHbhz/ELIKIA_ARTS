@@ -4,83 +4,99 @@ import { Link } from 'react-router-dom';
 import { artworks as localArtworks } from '../data/mockData';
 import { useContent } from '../contexts/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
+import { materialFilters, matchesMaterial } from '../services/materials';
 import Lightbox from '../components/ui/Lightbox';
 import './Gallery.css';
 
 const FullGallery = () => {
-    const { t } = useLanguage();
+    const { t, lang } = useLanguage();
     const copy = t.gallery;
     const { publishedArtworks } = useContent();
     const artworks = publishedArtworks.length ? publishedArtworks : localArtworks;
 
-    const [filter, setFilter] = useState('Tous');
+    const [filter, setFilter] = useState('tous');
     const [searchTerm, setSearchTerm] = useState('');
     const [lightbox, setLightbox] = useState(null);
-    const themes = ['Tous', ...new Set(artworks.map((art) => art.category || art.theme).filter(Boolean))];
+    const materials = materialFilters(artworks, lang);
 
-    const filteredArt = artworks.filter(art => {
-        const matchesTheme = filter === 'Tous' || (art.category || art.theme) === filter;
-        const matchesSearch = (art.title?.toLowerCase() || "").includes(searchTerm.toLowerCase()) ||
-            (art.artist?.toLowerCase() || "").includes(searchTerm.toLowerCase()) ||
-            (art.technique?.toLowerCase() || "").includes(searchTerm.toLowerCase());
-        return matchesTheme && matchesSearch;
+    const filteredArt = artworks.filter((art) => {
+        const query = searchTerm.toLowerCase();
+        const matchesSearch = !query || [art.title, art.artist, art.technique]
+            .some((value) => String(value || '').toLowerCase().includes(query));
+        return matchesMaterial(art.technique, filter) && matchesSearch;
     });
-
-    const themeLabel = (theme) => (theme === 'Tous' ? copy.all : theme);
 
     return (
         <div className="gallery-page container animate-fade">
             <header className="gallery-header">
-                <p className="eyebrow">{copy.kicker}</p>
-                <h1 className="serif">{copy.title}</h1>
-                <p>{copy.text}</p>
-
-                <div className="search-and-filter">
-                    <div className="search-box glass">
-                        <Search size={18} />
-                        <input
-                            type="text"
-                            placeholder={copy.search}
-                            value={searchTerm}
-                            onChange={(e) => setSearchTerm(e.target.value)}
-                        />
+                <div className="gallery-intro">
+                    <div>
+                        <p className="eyebrow">{copy.kicker}</p>
+                        <h1 className="serif">{copy.title}</h1>
                     </div>
-
-                    <div className="filter-bar">
-                        {themes.map(theme => (
-                            <button
-                                key={theme}
-                                className={`filter-btn ${filter === theme ? 'active' : ''}`}
-                                onClick={() => setFilter(theme)}
-                            >
-                                {themeLabel(theme)}
-                            </button>
-                        ))}
-                    </div>
+                    <p className="gallery-lead">{copy.text}</p>
                 </div>
             </header>
+
+            <div className="gallery-tools">
+                <p className="wall-filter-label" id="gallery-material">{copy.material}</p>
+                <div className="wall-filter-list" role="group" aria-labelledby="gallery-material">
+                        <button
+                            type="button"
+                            className={filter === 'tous' ? 'active' : ''}
+                            aria-pressed={filter === 'tous'}
+                            onClick={() => setFilter('tous')}
+                        >
+                            {copy.all}
+                        </button>
+                        {materials.map((item) => (
+                            <button
+                                key={item.id}
+                                type="button"
+                                className={filter === item.id ? 'active' : ''}
+                                aria-pressed={filter === item.id}
+                                onClick={() => setFilter(item.id)}
+                            >
+                                {item.label}
+                            </button>
+                        ))}
+                </div>
+                <label className="gallery-search">
+                    <Search size={16} aria-hidden="true" />
+                    <input
+                        type="search"
+                        placeholder={copy.search}
+                        value={searchTerm}
+                        onChange={(event) => setSearchTerm(event.target.value)}
+                    />
+                </label>
+            </div>
 
             {filteredArt.length === 0 ? (
                 <p className="gallery-status">{copy.empty}</p>
             ) : (
-                <div className="artwork-grid">
-                    {filteredArt.map(art => (
-                        <article key={art.id} className="artwork-card">
-                            <div className="artwork-image-wrapper">
-                                <img src={art.image} alt={art.title} loading="lazy" />
-                                <div className="artwork-overlay">
-                                    <button type="button" className="btn-view" onClick={() => setLightbox(art)}>
-                                        <Maximize2 size={14} /> {copy.expand}
-                                    </button>
-                                    <Link to={`/artwork/${art.id}`} className="btn-view btn-view-ghost">{copy.view}</Link>
-                                </div>
-                            </div>
-                                <div className="artwork-info">
-                                    <p className="artist-name">{art.artist}</p>
-                                    <h3 className="serif"><Link to={`/artwork/${art.id}`}>{art.title}</Link></h3>
-                                <div className="artwork-meta">
+                <div className="hanging">
+                    {filteredArt.map((art, index) => (
+                        <article key={art.id} className="hanging-piece">
+                            <figure className="hanging-frame">
+                                <Link to={`/artwork/${art.id}`}>
+                                    <img src={art.image} alt={art.title} loading="lazy" />
+                                </Link>
+                                <button
+                                    type="button"
+                                    className="hanging-expand"
+                                    aria-label={copy.expand}
+                                    onClick={() => setLightbox(art)}
+                                >
+                                    <Maximize2 size={14} />
+                                </button>
+                            </figure>
+                            <div className="hanging-label">
+                                <span className="hanging-index">{String(index + 1).padStart(2, '0')}</span>
+                                <div>
+                                    <p>{art.artist}</p>
+                                    <h2 className="serif"><Link to={`/artwork/${art.id}`}>{art.title}</Link></h2>
                                     <span>{art.technique}</span>
-                                    <span>{art.dimensions}</span>
                                 </div>
                             </div>
                         </article>
