@@ -500,62 +500,136 @@
     }
 }
 
-.artists-strip {
+.roster-head {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: end;
+    gap: 2rem 3rem;
+    margin-bottom: 3.25rem;
+    padding-bottom: 1.35rem;
+    border-bottom: 1px solid var(--color-border);
 }
 
-.artist-home-card {
-    display: flex;
-    flex-direction: column;
+.roster-head h2 {
+    font-size: clamp(2.7rem, 5.4vw, 4.4rem);
+    line-height: 0.9;
+    margin: 0.35rem 0 0.7rem;
+}
+
+.roster-lead {
+    max-width: 28rem;
+    margin: 0;
+    color: var(--color-text-secondary);
+}
+
+.roster-all {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.15rem;
+    padding-bottom: 0.35rem;
+    border-bottom: 1px solid var(--ciel);
+    color: var(--color-primary);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.roster-all::after {
+    content: "\2192";
+}
+
+.roster-wall {
+    display: grid;
+    grid-template-columns: 1.25fr 0.9fr 0.9fr;
+    column-gap: 1.75rem;
+    align-items: start;
+}
+
+.roster-piece {
+    display: block;
     min-width: 0;
+    color: inherit;
+}
+
+.roster-piece:nth-child(2) {
+    margin-top: 3.25rem;
+}
+
+.roster-piece:nth-child(3) {
+    margin-top: 1.15rem;
+}
+
+.roster-mat {
+    margin: 0;
+    padding: 0.8rem;
     background: var(--color-bg-light);
     border: 1px solid var(--color-border);
-    box-shadow: 8px 8px 0 rgba(105, 198, 242, 0.28);
-    transition: transform 0.35s ease, box-shadow 0.35s ease;
-}
-
-.artist-home-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 10px 12px 0 rgba(105, 198, 242, 0.45);
-}
-
-.artist-home-frame {
-    background: var(--color-bg-secondary);
+    box-shadow: 0 22px 40px rgba(11, 16, 20, 0.06);
     overflow: hidden;
 }
 
-.artist-home-frame img {
+.roster-mat img {
+    display: block;
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
+    object-position: center 18%;
+    transform: scale(1.001);
+    transition: transform 0.8s ease;
 }
 
-.artist-home-copy {
-    padding: 1.15rem 1.25rem 1.35rem;
-    border-top: 3px solid var(--ciel);
+.roster-piece:hover .roster-mat img,
+.roster-piece:focus-visible .roster-mat img {
+    transform: scale(1.045);
 }
 
-.artist-home-copy p {
-    margin: 0;
-    font-size: 0.68rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
+.roster-piece:focus-visible {
+    outline: 2px solid var(--ciel);
+    outline-offset: 6px;
+}
+
+.roster-caption {
+    display: grid;
+    grid-template-columns: 2.2rem minmax(0, 1fr);
+    gap: 0.15rem 0.7rem;
+    padding-top: 1rem;
+}
+
+.roster-index {
+    font-size: 0.75rem;
+    letter-spacing: 0.12em;
     color: var(--color-primary);
     font-weight: 700;
+    padding-top: 0.45rem;
 }
 
-.artist-home-copy h3 {
-    margin: 0.35rem 0 0.2rem;
-    font-size: clamp(1.6rem, 2vw, 2rem);
-    line-height: 1;
+.roster-caption h3 {
+    margin: 0;
+    font-size: clamp(1.7rem, 2.3vw, 2.45rem);
+    line-height: 0.95;
 }
 
-.artist-home-copy span {
+.roster-caption p {
+    margin: 0.35rem 0 0;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.roster-caption span {
     display: block;
+    margin-top: 0.2rem;
     color: var(--color-text-secondary);
-    font-size: 0.9rem;
+    font-size: 0.95rem;
+}
+
+.roster-piece:hover h3 {
+    color: var(--color-primary);
 }
 
 .gallery-invite {
@@ -624,8 +698,24 @@
         height: 220px;
     }
 
-    .artists-strip {
+    .roster-head {
         grid-template-columns: 1fr;
+        gap: 1.25rem;
+        margin-bottom: 2rem;
+    }
+
+    .roster-wall {
+        grid-template-columns: 1fr;
+        row-gap: 2.25rem;
+    }
+
+    .roster-piece:nth-child(2),
+    .roster-piece:nth-child(3) {
+        margin-top: 0;
+    }
+
+    .roster-mat img {
+        aspect-ratio: 4 / 5;
     }
 
     .manifesto-image-container {
@@ -652,7 +742,22 @@
 }
 
 @media (min-width: 768px) and (max-width: 1023px) {
-    .artists-strip {
+    .roster-wall {
         grid-template-columns: 1fr 1fr;
+        row-gap: 2.5rem;
     }
+
+    .roster-piece:first-child {
+        grid-column: 1 / -1;
+        max-width: 28rem;
+    }
+
+    .roster-piece:nth-child(2),
+    .roster-piece:nth-child(3) {
+        margin-top: 0;
+    }
+}
+
+.dark-theme .roster-mat {
+    box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
 }

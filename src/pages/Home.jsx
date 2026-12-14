@@ -14,6 +14,10 @@ const Home = () => {
     const copy = t.home;
     const heroArt = site.heroImage ? { image: site.heroImage, title: site.heroTitle } : featuredArtworks[0];
     const recentStories = publishedActivities.slice(0, 2);
+    const framePortrait = (img) => {
+        if (!img?.naturalWidth) return;
+        img.style.objectPosition = img.naturalWidth > img.naturalHeight ? '76% 40%' : 'center 18%';
+    };
 
     // Animation variants
     const containerVariants = {
@@ -160,27 +164,35 @@ const Home = () => {
             </section>
 
             <section className="home-artists-preview container">
-                <header className="section-header">
-                    <p className="eyebrow">{copy.artistsKicker}</p>
-                    <h2 className="serif">{copy.artistsTitle}</h2>
-                    <p>{copy.artistsText}</p>
+                <header className="roster-head">
+                    <div>
+                        <p className="eyebrow">{copy.artistsKicker}</p>
+                        <h2 className="serif">{copy.artistsTitle}</h2>
+                        <p className="roster-lead">{copy.artistsText}</p>
+                    </div>
+                    <Link to="/artists" className="roster-all">{copy.allArtists}</Link>
                 </header>
-                <div className="artists-strip">
-                    {featuredArtists.map((artist) => (
-                            <Link to={`/artist/${artist.id}`} key={artist.id} className="artist-home-card">
-                                <div className="artist-home-frame">
-                                    <img src={artist.portrait} alt={artist.name} />
-                                </div>
-                                <div className="artist-home-copy">
-                                    <p>{artist.role}</p>
+                <div className="roster-wall">
+                    {featuredArtists.map((artist, index) => (
+                        <Link to={`/artist/${artist.id}`} key={artist.id} className="roster-piece">
+                            <figure className="roster-mat">
+                                <img
+                                    src={artist.portrait}
+                                    alt=""
+                                    ref={framePortrait}
+                                    onLoad={(event) => framePortrait(event.currentTarget)}
+                                />
+                            </figure>
+                            <div className="roster-caption">
+                                <span className="roster-index">{String(index + 1).padStart(2, '0')}</span>
+                                <div>
                                     <h3 className="serif">{artist.name}</h3>
+                                    <p>{artist.role}</p>
                                     <span>{artist.specialty}</span>
                                 </div>
-                            </Link>
+                            </div>
+                        </Link>
                     ))}
-                </div>
-                <div className="section-footer">
-                    <Link to="/artists" className="btn btn-secondary">{copy.allArtists}</Link>
                 </div>
             </section>
 
