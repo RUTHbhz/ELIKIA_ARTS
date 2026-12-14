@@ -1,9 +1,17 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { User, Package, Clock, ShieldCheck } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { useContent } from '../contexts/ContentContext';
 import './Profile.css';
 
 const Profile = () => {
     const [orders, setOrders] = useState([]);
+    const { currentUser, logout: signOut } = useAuth();
+    const { session, logout } = useContent();
+    const navigate = useNavigate();
+    const name = session?.name || currentUser?.displayName || 'Membre';
+    const identity = session?.email || currentUser?.email || '';
 
     useEffect(() => {
         const savedOrders = localStorage.getItem('elikia_orders');
@@ -71,15 +79,30 @@ const Profile = () => {
                 <section className="account-details glass">
                     <h3 className="serif">Mes Détails</h3>
                     <div className="detail-item">
-                        <label>Email</label>
-                        <p>utilisateur@exemple.com</p>
+                        <label>Nom</label>
+                        <p>{name}</p>
+                    </div>
+                    <div className="detail-item">
+                        <label>Identifiant</label>
+                        <p>{identity}</p>
                     </div>
                     <div className="detail-item">
                         <label>Adresse par défaut</label>
                         <p>Non renseignée</p>
                     </div>
                     <button className="btn btn-secondary btn-block">Modifier le profil</button>
-                    <button className="btn btn-text btn-block mt-md" style={{ color: '#ef4444' }}>Déconnexion</button>
+                    <button
+                        type="button"
+                        className="btn btn-text btn-block mt-md"
+                        style={{ color: '#ef4444' }}
+                        onClick={() => {
+                            logout();
+                            signOut();
+                            navigate('/');
+                        }}
+                    >
+                        Déconnexion
+                    </button>
                 </section>
             </div>
         </div>

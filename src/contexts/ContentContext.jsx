@@ -79,7 +79,12 @@ export const ContentProvider = ({ children }) => {
             featuredArtists: featuredArtists.length ? featuredArtists : state.artists.slice(0, 3),
             publishedActivities,
             login(email, password) {
-                const user = state.users.find((item) => item.email === email.trim() && item.password === password);
+                const key = email.trim().toLowerCase();
+                const user = state.users.find((item) => {
+                    const emailMatch = String(item.email || '').trim().toLowerCase() === key;
+                    const nameMatch = String(item.name || '').trim().toLowerCase() === key;
+                    return (emailMatch || nameMatch) && item.password === password;
+                });
                 if (!user) return null;
                 const next = { id: user.id, name: user.name, email: user.email, role: user.role };
                 sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));

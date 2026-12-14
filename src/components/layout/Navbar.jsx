@@ -17,6 +17,7 @@ const Navbar = () => {
     const [isMenuOpen, setIsMenuOpen] = useState(false);
     const isAdmin = currentUser?.role === 'admin' || session?.role === 'admin' || session?.role === 'editeur';
     const isCourier = currentUser?.role === 'livreur';
+    const isClient = session?.role === 'client' || (currentUser && !isAdmin && !isCourier);
     const leave = () => {
         logout();
         endStaff();
@@ -65,7 +66,7 @@ const Navbar = () => {
                         <button onClick={leave} className="btn-logout-nav">
                             Déconnexion
                         </button>
-                    ) : currentUser ? (
+                    ) : isClient ? (
                         <Link to="/profile" className="user-icon" aria-label="Mon Profil">
                             <User size={22} />
                         </Link>

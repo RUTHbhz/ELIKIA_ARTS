@@ -3,7 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'r
 import { CartProvider } from './context/CartContext';
 import { ThemeProvider } from './context/ThemeContext';
 import { LanguageProvider, useLanguage } from './context/LanguageContext';
-import { ContentProvider } from './contexts/ContentContext';
+import { ContentProvider, useContent } from './contexts/ContentContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/layout/Navbar';
 import Home from './pages/Home';
@@ -30,11 +30,12 @@ import './index.css';
 // Component to protect routes
 const ProtectedRoute = ({ children }) => {
   const { currentUser, loading } = useAuth();
+  const { session } = useContent();
   const location = useLocation();
 
   if (loading) return null;
 
-  if (!currentUser) {
+  if (!currentUser && session?.role !== 'client') {
     return <Navigate to="/login" state={{ from: location }} replace />;
   }
 

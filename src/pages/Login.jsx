@@ -74,10 +74,11 @@ const Login = () => {
                 <form className="auth-form" onSubmit={handleSubmit}>
                     <div className="input-group">
                         <input
-                            type="email"
-                            placeholder="Email"
+                            type="text"
+                            placeholder="E-mail ou identifiant"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
+                            autoComplete="username"
                             required
                         />
                         <input

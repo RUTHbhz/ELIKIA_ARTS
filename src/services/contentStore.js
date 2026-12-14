@@ -82,16 +82,34 @@ export function seedState() {
         activities,
         messages: [],
         media,
-        users: [
-            {
-                id: 'admin-1',
-                name: 'Administration Elikia',
-                email: 'admin@elikia-arts.com',
-                role: 'admin',
-                password: 'elikia-arts'
-            }
-        ]
+        users: DEFAULT_USERS.map((user) => ({ ...user }))
     };
+}
+
+const DEFAULT_USERS = [
+    {
+        id: 'admin-1',
+        name: 'Administration Elikia',
+        email: 'admin@elikia-arts.com',
+        role: 'admin',
+        password: 'elikia-arts'
+    },
+    {
+        id: 'client-1',
+        name: 'ruthbahizi',
+        email: 'ruthbahizi',
+        role: 'client',
+        password: '1234'
+    }
+];
+
+function withDefaultUsers(users) {
+    const list = Array.isArray(users) ? [...users] : [];
+    DEFAULT_USERS.forEach((account) => {
+        const present = list.some((item) => item.id === account.id || String(item.email || '').toLowerCase() === account.email.toLowerCase());
+        if (!present) list.push({ ...account });
+    });
+    return list;
 }
 
 const LEGACY_COLORS = {
@@ -125,6 +143,7 @@ export function loadState() {
         if (!parsed?.settings || !Array.isArray(parsed.artworks)) return seedState();
         return {
             ...parsed,
+            users: withDefaultUsers(parsed.users),
             settings: alignBrandColors(parsed.settings),
             artists: (parsed.artists || []).map((artist) => {
                 if (artist.achievements?.length) return artist;
