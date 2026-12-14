@@ -1,31 +1,40 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap');
-
 :root {
-  /* Constant Accent Colors */
-  --color-primary: #5ac8fa;
-  --color-secondary: #e64a19;
-  --color-accent: #2a6f97;
+  /* Relevé sur le logo : disque noir, bleu du mot Elikia, bec orange, aile claire */
+  --encre: #0B1014;
+  --ciel: #69C6F2;
+  --roi: #1A6A90;
+  --bec: #E2762E;
+  --aile: #C9DDF0;
 
-  /* Defaults (Dark Theme) */
-  --color-bg-primary: #0a0e14;
-  --color-bg-secondary: #141b24;
-  --color-bg-light: #f8f9fa;
-  /* This seems like a light theme color, but placed in dark defaults */
-  --color-text-primary: #ffffff;
-  --color-text-secondary: #94a3b8;
-  --color-glass: rgba(10, 14, 20, 0.7);
-  --color-border: rgba(255, 255, 255, 0.1);
+  --ivoire: #F6F3EE;
+  --charbon: #14181C;
+  --terracotta: var(--roi);
+  --olive: #5E7C8C;
+  --bleu: #102833;
+  --sable: var(--aile);
 
-  /* Luminosity & Vibration */
-  --color-glow: rgba(90, 200, 250, 0.3);
-  --color-fire-glow: #ff5722;
-  --color-gold-muted: #d4af37;
-  --grad-vibrant: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-  --text-vibration: 0 0 10px var(--color-glow);
+  --color-primary: #1A6A90;
+  --color-primary-deep: #145674;
+  --color-secondary: #3D6F86;
+  --color-accent: #102833;
+  --color-primary-rgb: 26, 106, 144;
 
-  /* Typography */
-  --font-serif: "Playfair Display", serif;
-  --font-sans: "Inter", sans-serif;
+  --color-bg-primary: #F6F3EE;
+  --color-bg-secondary: #E6E1D8;
+  --color-bg-light: #FBF9F6;
+  --color-text-primary: #14181C;
+  --color-text-secondary: #4E585E;
+  --color-glass: rgba(246, 243, 238, 0.92);
+  --color-border: rgba(20, 24, 28, 0.12);
+
+  --color-glow: rgba(105, 198, 242, 0.28);
+  --color-fire-glow: #E2762E;
+  --color-gold-muted: #1A6A90;
+  --grad-vibrant: linear-gradient(90deg, #69C6F2, #1A6A90);
+  --text-vibration: none;
+
+  --font-serif: "Cormorant Garamond", "Palatino Linotype", serif;
+  --font-sans: "Manrope", "Segoe UI", sans-serif;
 
   /* Spacing */
   --spacing-xs: 0.75rem;
@@ -38,17 +47,21 @@
   --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.light-theme {
-  --color-bg-primary: #ffffff;
-  --color-bg-secondary: #f8fafc;
-  --color-bg-light: #ffffff;
-  --color-text-primary: #0f172a;
-  --color-text-secondary: #334155;
-  /* Darker for better contrast */
-  --color-glass: rgba(255, 255, 255, 0.95);
-  /* More opaque */
-  --color-border: rgba(0, 0, 0, 0.1);
-  --color-glow: rgba(90, 200, 250, 0.15);
+.dark-theme {
+  --color-bg-primary: #0B1014;
+  --color-bg-secondary: #121A20;
+  --color-bg-light: #18242C;
+  --color-text-primary: #F6F3EE;
+  --color-text-secondary: #C9DDF0;
+  --color-glass: rgba(11, 16, 20, 0.92);
+  --color-border: rgba(201, 221, 240, 0.2);
+  --color-glow: rgba(105, 198, 242, 0.28);
+  --color-primary: #69C6F2;
+  --color-primary-deep: #8FD4F6;
+  --terracotta: #69C6F2;
+  --color-primary-rgb: 105, 198, 242;
+  --color-accent: #0B1014;
+  --bleu: #0B1014;
 }
 
 @media (max-width: 768px) {
@@ -56,6 +69,14 @@
     --spacing-md: 1.5rem;
     --spacing-lg: 2.5rem;
     --spacing-xl: 4.5rem;
+  }
+
+  .gallery-page,
+  .artists-page,
+  .journal-page,
+  .artwork-detail {
+    padding-left: 1.1rem;
+    padding-right: 1.1rem;
   }
 }
 
@@ -84,8 +105,73 @@ h3,
 h4,
 .serif {
   font-family: var(--font-serif);
-  font-weight: 400;
+  font-weight: 500;
   letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 1.35rem;
+  height: 2px;
+  margin-right: 0.65rem;
+  background: var(--ciel);
+  vertical-align: middle;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+}
+
+.btn {
+  padding: 0.95rem 1.6rem;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  font-weight: 600;
+  transition: var(--transition-smooth);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--ivoire);
+  border: 1px solid var(--color-primary);
+}
+
+.btn-primary:hover {
+  background: var(--color-primary-deep);
+  border-color: var(--color-primary-deep);
+  color: var(--ivoire);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-text-primary);
+}
+
+.btn-secondary:hover {
+  background: var(--color-text-primary);
+  color: var(--color-bg-primary);
 }
 
 a {
@@ -158,7 +244,7 @@ img {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1e293b;
+  background: #1A6A90;
   border-radius: 10px;
 }
 

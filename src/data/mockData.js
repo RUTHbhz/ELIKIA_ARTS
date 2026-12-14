@@ -231,6 +231,7 @@ export const stories = [
     excerpt: "Comment les artistes de Goma transforment les défis quotidiens en explosions de couleurs et d'espoir.",
     author: "Elikia Collective",
     date: "15 Janvier 2024",
+    category: "Article",
     image: "/assets/images/art4.jpeg",
     content: "Au cœur du Kivu, l'art n'est pas un luxe, c'est une nécessité. Dans un environnement marqué par les défis, chaque coup de pinceau est une affirmation de vie. Jean-Pierre Kabangu explique : 'Nos couleurs sont nos voix. On ne peint pas pour décorer, on peint pour ne pas oublier que nous sommes vivants et debout.' Cette histoire retrace le parcours de notre collectif, des premières esquisses dans les ruines de l'atelier à la reconnaissance internationale."
   },
@@ -240,7 +241,38 @@ export const stories = [
     excerpt: "Une exploration de l'abstraction comme moyen d'échapper aux limites physiques et de rêver un monde nouveau.",
     author: "Sarah Mutombo",
     date: "Janvier 2024",
+    category: "Atelier",
     image: "/assets/images/art5.jpeg",
     content: "Pour moi, peindre c'est respirer. L'abstraction m'offre un espace sans frontières, sans barrages, sans limites. Dans mes toiles, les couleurs vibrent comme les sons de la forêt la nuit. C'est un voyage vers l'intérieur, là où personne ne peut nous enlever notre liberté."
+  },
+  {
+    id: 3,
+    title: "Espoir Kivu en Couleur",
+    excerpt: "Une célébration chromatique de la vie et de la force du peuple du Kivu à travers les yeux des artistes du collectif.",
+    author: "Elikia Arts",
+    date: "Avril 2026",
+    category: "Exposition",
+    image: "/assets/images/art1.jpeg",
+    content: "L'exposition Espoir Kivu en Couleur réunit les peintres d'Elikia Arts à Goma. Les toiles y sont montrées pour elles-mêmes : couleurs, formats et techniques, dans un accrochage pensé comme une galerie."
+  },
+  {
+    id: 4,
+    title: "Résilience Femme du Kivu",
+    excerpt: "Une exposition en hommage à la résilience et au courage des femmes du Kivu.",
+    author: "Elikia Arts",
+    date: "Mars 2025",
+    category: "Exposition",
+    image: "/assets/images/art7.jpeg",
+    content: "Présentée au Centre Wallonie-Bruxelles de Kinshasa, cette exposition rassemble des œuvres du collectif autour des femmes du Kivu. Le regard y est direct, et la peinture porte le récit."
+  },
+  {
+    id: 5,
+    title: "Atelier Vibration et Mémoire",
+    excerpt: "Un atelier pour transformer la mémoire collective en travail plastique.",
+    author: "Elikia Arts",
+    date: "Juin 2024",
+    category: "Atelier",
+    image: "/assets/images/art3.jpeg",
+    content: "À Goma, l'atelier Vibration et Mémoire ouvre l'atelier du collectif. Les participants y explorent comment une mémoire partagée peut devenir matière, couleur et composition."
   }
 ];

@@ -1,18 +1,23 @@
 import React, { useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { artists, artworks } from '../data/mockData';
+import { useContent } from '../contexts/ContentContext';
 import './ArtistProfile.css';
 
 const ArtistProfile = () => {
     const { id } = useParams();
-    const artist = artists.find(a => a.id === id);
+    const { artists, publishedArtworks } = useContent();
+    const artist = artists.find((item) => String(item.id) === String(id));
 
     const artistWorks = useMemo(() =>
-        artworks.filter(art => art.artistId === id),
-        [id]
+        publishedArtworks.filter((art) => String(art.artistId) === String(id) || art.artist === artist?.name),
+        [publishedArtworks, id, artist?.name]
     );
 
     if (!artist) return <div className="container">Artiste non trouvé.</div>;
+
+    const achievements = Array.isArray(artist.achievements)
+        ? artist.achievements
+        : (artist.achievements ? String(artist.achievements).split(',').map((item) => item.trim()).filter(Boolean) : []);
 
     return (
         <div className="artist-profile-page">
@@ -38,7 +43,7 @@ const ArtistProfile = () => {
                         </blockquote>
                     </div>
                     <div className="header-badges">
-                        {artist.achievements.map((a, i) => (
+                        {achievements.map((a, i) => (
                             <span key={i} className="achievement-badge">{a}</span>
                         ))}
                     </div>
@@ -56,7 +61,7 @@ const ArtistProfile = () => {
                     <div className="milestones-column glass">
                         <h3 className="serif">Distinctions</h3>
                         <ul className="milestone-list">
-                            {artist.achievements.map((a, i) => (
+                            {achievements.map((a, i) => (
                                 <li key={i} className="milestone-item">
                                     <span className="milestone-dot"></span>
                                     {a}
@@ -67,6 +72,14 @@ const ArtistProfile = () => {
                             <label>Spécialité</label>
                             <p>{artist.specialty}</p>
                         </div>
+                        {(artist.instagram || artist.email || artist.website) && (
+                            <div className="specialty-box">
+                                <label>Contact</label>
+                                {artist.email && <p><a href={`mailto:${artist.email}`}>{artist.email}</a></p>}
+                                {artist.instagram && <p><a href={artist.instagram} target="_blank" rel="noreferrer">Instagram</a></p>}
+                                {artist.website && <p><a href={artist.website} target="_blank" rel="noreferrer">Site</a></p>}
+                            </div>
+                        )}
                     </div>
                 </div>
             </section>

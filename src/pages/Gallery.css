@@ -1,5 +1,5 @@
 .gallery-page {
-    padding-top: var(--spacing-xl);
+    padding-top: 2.5rem;
 }
 
 .gallery-header {
@@ -41,9 +41,11 @@
     color: var(--color-text-secondary);
 }
 
+.gallery-header h1,
 .gallery-header h2 {
-    font-size: 3rem;
-    margin-bottom: var(--spacing-xs);
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    margin: 0.4rem 0 0.75rem;
+    font-weight: 500;
 }
 
 .gallery-header p {
@@ -110,7 +112,7 @@
 
 .artwork-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
     gap: var(--spacing-md);
 }
 
@@ -126,11 +128,11 @@
 }
 
 .artwork-card:hover {
-    transform: translateY(-12px);
+    transform: translateY(-6px);
     border-color: var(--color-primary);
     box-shadow:
-        0 30px 60px rgba(0, 0, 0, 0.15),
-        0 10px 20px rgba(90, 200, 250, 0.1);
+        0 22px 40px rgba(11, 16, 20, 0.12),
+        0 8px 16px rgba(26, 106, 144, 0.1);
 }
 
 .artwork-image-wrapper {
@@ -157,13 +159,27 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+    background: linear-gradient(to top, rgba(11, 16, 20, 0.72), transparent 55%);
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    padding-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    padding: 0 0.75rem 24px;
     opacity: 0;
     transition: var(--transition-smooth);
+}
+
+@media (hover: none) {
+    .artwork-overlay {
+        opacity: 1;
+        background: linear-gradient(to top, rgba(11, 16, 20, 0.62), transparent 48%);
+        padding-bottom: 14px;
+    }
+
+    .artwork-card:hover {
+        transform: none;
+    }
 }
 
 .artwork-card:hover .artwork-overlay {
@@ -171,15 +187,31 @@
 }
 
 .btn-view {
-    background: var(--color-primary);
-    color: black;
+    background: var(--ivoire, #F5F0E8);
+    color: var(--charbon, #25221F);
     border: none;
-    padding: 0.8rem 1.5rem;
+    padding: 0.7rem 1rem;
     text-transform: uppercase;
-    font-size: 0.8rem;
+    font-size: 0.68rem;
     font-weight: 700;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.14em;
     cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    text-decoration: none;
+}
+
+.btn-view-ghost {
+    background: transparent;
+    color: #F5F0E8;
+    border: 1px solid rgba(245, 240, 232, 0.7);
+}
+
+.gallery-status {
+    text-align: center;
+    color: var(--color-text-secondary);
+    padding: 3rem 0 5rem;
 }
 
 .artwork-info {
@@ -193,9 +225,13 @@
     letter-spacing: -0.01em;
 }
 
+.artwork-info h3 a:hover {
+    color: var(--color-primary);
+}
+
 .artist-name {
     font-size: 0.75rem;
-    color: var(--color-secondary);
+    color: var(--color-primary);
     font-weight: 700;
     margin-bottom: 12px;
     text-transform: uppercase;

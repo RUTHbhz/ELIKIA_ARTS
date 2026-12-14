@@ -1,26 +1,18 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Compass, MoveDown } from 'lucide-react';
-import Events from '../components/sections/Events';
 import ContactSection from '../components/sections/ContactSection';
-import { useFirestoreConfig } from '../hooks/useFirestore';
-import { artworks as localArtworks, stories as localStories } from '../data/mockData';
+import { useLanguage } from '../context/LanguageContext';
+import { useContent } from '../contexts/ContentContext';
 import './Home.css';
+import './Gallery.css';
 
 const Home = () => {
-    // Fetch data from Firestore
-    const { data: dbArtworks, loading: loadingArtworks } = useFirestoreConfig('artworks');
-    const { data: dbStories, loading: loadingStories } = useFirestoreConfig('journal');
-
-    // Use Firestore if data exists, otherwise fallback to local mockData
-    const artworks = dbArtworks && dbArtworks.length > 0 ? dbArtworks : localArtworks;
-    const stories = dbStories && dbStories.length > 0 ? dbStories : localStories;
-
-    // Derived state
-    const featuredArtworks = artworks.slice(0, 3);
-    const heroArt = artworks.length > 0 ? artworks[0] : null;
-    const recentStories = stories.slice(0, 2);
+    const { t } = useLanguage();
+    const { settings: site, featuredArtworks, featuredArtists, publishedArtworks, publishedArtists, publishedActivities } = useContent();
+    const copy = t.home;
+    const heroArt = site.heroImage ? { image: site.heroImage, title: site.heroTitle } : featuredArtworks[0];
+    const recentStories = publishedActivities.slice(0, 2);
 
     // Animation variants
     const containerVariants = {
@@ -45,16 +37,12 @@ const Home = () => {
             {/* Hero Section */}
             <section className="hero">
                 <div className="hero-image-wrap">
-                    {loadingArtworks ? (
-                        <div className="hero-placeholder animate-pulse"></div>
-                    ) : (
-                        heroArt && (
+                    {heroArt && (
                             <img
                                 src={heroArt.image}
                                 alt={heroArt.title}
                                 className="hero-image"
                             />
-                        )
                     )}
                     <div className="hero-overlay"></div>
 
@@ -78,27 +66,23 @@ const Home = () => {
                         initial="hidden"
                         animate="visible"
                     >
-                        <motion.div variants={itemVariants} className="hero-tag">
-                            <Compass size={14} className="icon-vibrate" />
-                            <span>COLLECTIF_ARTISTE_KIVU</span>
-                        </motion.div>
+                        <motion.p variants={itemVariants} className="eyebrow">{site?.heroKicker || copy.heroKicker}</motion.p>
 
                         <motion.h1 variants={itemVariants} className="hero-title serif">
-                            Vibrations <span className="split-reveal">d'Espoir</span>
+                            {site?.heroTitle || copy.heroTitle}
+                            <span className="split-reveal">{site?.heroAccent || copy.heroAccent}</span>
                         </motion.h1>
 
                         <motion.p variants={itemVariants} className="hero-subtitle">
-                            Un collectif d'artistes peintres du Kivu explorant la liberté et la mémoire à travers le prisme de l'art plastique.
+                            {site?.heroSubtitle || copy.heroSubtitle}
                         </motion.p>
 
                         <motion.div variants={itemVariants} className="hero-cta">
                             <Link to="/gallery" className="btn-luxury-primary">
-                                <span>Explorer l'Exposition</span>
-                                <div className="btn-glow"></div>
+                                <span>{copy.explore}</span>
                             </Link>
                             <Link to="/artists" className="btn-luxury-secondary">
-                                <span>Découvrir les Artistes</span>
-                                <div className="btn-glow"></div>
+                                <span>{copy.meet}</span>
                             </Link>
                         </motion.div>
                     </motion.div>
@@ -118,28 +102,28 @@ const Home = () => {
             <section className="manifesto container">
                 <div className="manifesto-grid">
                     <div className="manifesto-text">
-                        <h2 className="serif">L'Esprit & L'Histoire d'Elikia</h2>
+                        <h2 className="serif">{site?.manifestoTitle || copy.manifestoTitle}</h2>
                         <p className="highlight">
-                            Né de la volonté de transformer la douleur en couleur, le collectif Elikia Art est un cri de vie au cœur du Kivu.
+                            {site?.manifestoLead || copy.manifestoLead}
                         </p>
                         <p>
-                            Depuis sa création, notre collectif s'est donné pour mission de documenter la résilience d'un peuple. La peinture n'est pas qu'une esthétique; c'est un acte de résistance.
+                            {site?.manifestoBody || copy.manifestoBody}
                         </p>
 
                         <div className="manifesto-stats">
                             <div className="stat-item">
-                                <span className="serif">17+</span>
-                                <p>Œuvres Uniques</p>
+                                <span className="serif">{publishedArtworks.length}</span>
+                                <p>{copy.worksStat}</p>
                             </div>
                             <div className="stat-item">
-                                <span className="serif">2024</span>
-                                <p>Année de Vibration</p>
+                                <span className="serif">{publishedArtists.length}</span>
+                                <p>{copy.artistsStat}</p>
                             </div>
                         </div>
                     </div>
 
                     <div className="manifesto-image-container">
-                        <img src="/assets/images/art3.jpeg" alt="Atelier Elikia" />
+                        <img src={site.manifestoImage || '/assets/images/art3.jpeg'} alt="Atelier Elikia" />
                     </div>
                 </div>
             </section>
@@ -147,48 +131,61 @@ const Home = () => {
             {/* Gallery Preview Section */}
             <section className="home-gallery-preview container">
                 <header className="section-header">
-                    <h2 className="serif light-text">Aperçu de la Collection</h2>
-                    <p>Une sélection de nos vibrations les plus récentes.</p>
+                    <p className="eyebrow">{copy.selectionKicker}</p>
+                    <h2 className="serif">{copy.selectionTitle}</h2>
+                    <p>{copy.selectionText}</p>
                 </header>
                 <div className="artwork-grid">
-                    {loadingArtworks ? (
-                        <p>Chargement des œuvres...</p>
-                    ) : (
-                        featuredArtworks.map(art => (
+                    {featuredArtworks.map(art => (
                             <div key={art.id} className="artwork-card glass animate-fade">
                                 <div className="artwork-image-wrapper">
                                     <img src={art.image} alt={art.title} />
                                     <div className="artwork-overlay">
-                                        <Link to={`/artwork/${art.id}`} className="btn-view">Contempler</Link>
+                                        <Link to={`/artwork/${art.id}`} className="btn-view">{copy.contemplate}</Link>
                                     </div>
                                 </div>
                                 <div className="artwork-info">
                                     <p className="artist-name">{art.artist}</p>
-                                    <h3>{art.title}</h3>
+                                    <h3 className="serif"><Link to={`/artwork/${art.id}`}>{art.title}</Link></h3>
                                 </div>
                             </div>
-                        ))
-                    )}
+                    ))}
                 </div>
                 <div className="section-footer">
-                    <Link to="/gallery" className="btn btn-secondary vibrate-glow">Voir toutes les œuvres</Link>
+                    <Link to="/gallery" className="btn btn-secondary">{copy.allWorks}</Link>
                 </div>
             </section>
 
-            {/* Latest News / Events */}
-            <Events />
+            <section className="home-artists-preview container">
+                <header className="section-header">
+                    <p className="eyebrow">{copy.artistsKicker}</p>
+                    <h2 className="serif">{copy.artistsTitle}</h2>
+                    <p>{copy.artistsText}</p>
+                </header>
+                <div className="artists-strip">
+                    {featuredArtists.map((artist) => (
+                            <Link to={`/artist/${artist.id}`} key={artist.id} className="artist-home-card">
+                                <img src={artist.portrait} alt={artist.name} />
+                                <div>
+                                    <h3 className="serif">{artist.name}</h3>
+                                    <span>{artist.specialty || artist.role}</span>
+                                </div>
+                            </Link>
+                    ))}
+                </div>
+                <div className="section-footer">
+                    <Link to="/artists" className="btn btn-secondary">{copy.allArtists}</Link>
+                </div>
+            </section>
 
-            {/* Journal / Stories Preview */}
             <section className="home-journal-preview container">
                 <header className="section-header">
-                    <h2 className="serif light-text">Dernières Histoires</h2>
-                    <p>Le journal de bord de notre voyage artistique.</p>
+                    <p className="eyebrow">{copy.newsKicker}</p>
+                    <h2 className="serif">{copy.newsTitle}</h2>
+                    <p>{copy.newsText}</p>
                 </header>
                 <div className="stories-grid-mini">
-                    {loadingStories ? (
-                        <p>Chargement des histoires...</p>
-                    ) : (
-                        recentStories.map(story => (
+                    {recentStories.map(story => (
                             <article key={story.id} className="story-card-mini glass animate-fade">
                                 <div className="story-image">
                                     <img src={story.image} alt={story.title} />
@@ -197,18 +194,23 @@ const Home = () => {
                                     <span className="story-date">{story.date}</span>
                                     <h3 className="serif">{story.title}</h3>
                                     <p>{story.excerpt}</p>
-                                    <Link to={`/journal/${story.id}`} className="btn-text">Lire la suite →</Link>
+                                    <Link to={`/journal/${story.id}`} className="btn-text">{copy.read} →</Link>
                                 </div>
                             </article>
-                        ))
-                    )}
+                    ))}
                 </div>
                 <div className="section-footer">
-                    <Link to="/journal" className="btn btn-secondary">Explorer le Journal</Link>
+                    <Link to="/journal" className="btn btn-secondary">{copy.allNews}</Link>
                 </div>
             </section>
 
-            {/* Contact Section */}
+            <section className="gallery-invite">
+                <p className="eyebrow">{copy.inviteKicker}</p>
+                <h2 className="serif">{copy.inviteTitle}</h2>
+                <p>{copy.inviteText}</p>
+                <Link to="/gallery" className="btn btn-primary">{copy.inviteCta}</Link>
+            </section>
+
             <ContactSection />
         </main>
     );

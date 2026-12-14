@@ -13,7 +13,7 @@
 
 .theme-toggle:hover {
     background: var(--color-primary);
-    color: black;
-    transform: scale(1.1);
-    box-shadow: 0 0 15px var(--color-glow);
+    color: var(--ivoire);
+    transform: none;
+    box-shadow: none;
 }

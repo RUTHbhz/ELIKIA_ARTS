@@ -20,6 +20,7 @@
 }
 
 .hero {
+    color: #F5F0E8;
     position: relative;
     height: calc(100vh - 80px);
     width: 100%;
@@ -48,8 +49,7 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: brightness(0.2) contrast(0.6);
-    /* Even darker for depth */
+    filter: saturate(1.05);
     animation: slowZoom 40s infinite alternate cubic-bezier(0.4, 0, 0.2, 1);
 }
 
@@ -116,7 +116,7 @@
     left: 0;
     width: 100%;
     height: 100%;
-    background: radial-gradient(circle at 30% 50%, transparent 0%, rgba(0, 0, 0, 0.55) 40%, var(--color-bg-primary) 100%);
+    background: linear-gradient(90deg, rgba(11, 16, 20, 0.82) 0%, rgba(16, 40, 51, 0.38) 54%, rgba(11, 16, 20, 0.12) 100%);
     z-index: 2;
 }
 
@@ -207,20 +207,20 @@
 
 .hero-title .split-reveal {
     display: block;
-    color: var(--color-primary);
+    color: #F5F0E8;
     font-style: italic;
-    font-size: 0.45em;
-    margin-top: 0.5rem;
-    letter-spacing: 0.05em;
-    opacity: 0.8;
+    font-size: 0.42em;
+    margin-top: 0.6rem;
+    letter-spacing: 0.01em;
+    font-weight: 500;
+    max-width: 16ch;
 }
 
 .hero-subtitle {
     font-size: 1.25rem;
     max-width: 500px;
     margin-bottom: 3.5rem;
-    color: #ffffff;
-    /* Forced pure white */
+    color: #F5F0E8;
     text-shadow: 0 4px 15px rgba(0, 0, 0, 0.8);
     line-height: 1.8;
     font-weight: 500;
@@ -232,19 +232,25 @@
 }
 
 /* Luxury Buttons */
+.hero .eyebrow {
+    color: var(--ciel);
+}
+
 .btn-luxury-primary,
 .btn-luxury-secondary {
     position: relative;
-    padding: 1.2rem 3rem;
-    font-size: 0.8rem;
+    padding: 1rem 1.6rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: 0.3em;
+    letter-spacing: 0.12em;
     text-decoration: none;
     overflow: hidden;
-    transition: all 0.6s cubic-bezier(0.2, 1, 0.3, 1);
+    transition: all 0.45s cubic-bezier(0.2, 1, 0.3, 1);
     display: flex;
     align-items: center;
     justify-content: center;
+    text-align: center;
+    max-width: 100%;
 }
 
 /* Global Button Base */
@@ -262,28 +268,31 @@
     cursor: pointer;
 }
 
-.btn-secondary {
-    background: #050505;
-    color: var(--color-primary);
-    border: 1px solid rgba(var(--color-primary-rgb), 0.2);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+.home-page .btn-secondary {
+    background: transparent;
+    color: var(--color-text-primary);
+    border: 1px solid var(--color-text-primary);
+    box-shadow: none;
 }
 
-.btn-secondary:hover {
-    background: #000;
-    color: white;
-    border-color: var(--color-primary);
-    transform: translateY(-3px);
-    box-shadow: 0 15px 35px rgba(var(--color-primary-rgb), 0.2);
+.home-page .btn-secondary:hover {
+    background: var(--color-text-primary);
+    color: var(--color-bg-primary);
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-luxury-primary {
+    background: var(--color-primary);
+    color: var(--ivoire);
+    border: 1px solid var(--color-primary);
 }
 
 .btn-luxury-secondary {
-    background: #050505;
-    /* Noir très foncé */
-    color: #0056b3;
-    /* Bleu foncé */
-    border: 1px solid rgba(0, 86, 179, 0.4);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    background: transparent;
+    color: #F5F0E8;
+    border: 1px solid rgba(245, 240, 232, 0.7);
+    box-shadow: none;
 }
 
 .btn-glow {
@@ -301,8 +310,11 @@
 }
 
 .btn-luxury-primary:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 20px 40px rgba(var(--color-primary-rgb), 0.3);
+    background: var(--ciel);
+    color: var(--encre);
+    border-color: var(--ciel);
+    transform: translateY(-3px);
+    box-shadow: 0 16px 32px rgba(var(--color-primary-rgb), 0.28);
 }
 
 .btn-luxury-secondary:hover {
@@ -362,10 +374,10 @@
 .manifesto-image-container {
     position: relative;
     height: 500px;
-    /* Fixed height for uniformity */
     padding: 1rem;
-    background: white;
+    background: var(--color-bg-light);
     border: 1px solid var(--color-border);
+    box-shadow: 10px 10px 0 rgba(105, 198, 242, 0.35);
 }
 
 .manifesto-image-container img {
@@ -375,21 +387,90 @@
 }
 
 .manifesto-text h2 {
-    font-size: 4rem;
+    font-size: clamp(2.2rem, 8vw, 4rem);
     line-height: 1;
     margin-bottom: 2.5rem;
     color: var(--color-primary);
 }
 
 .highlight {
-    font-size: 1.8rem;
-    border-left: 2px solid var(--color-secondary);
-    padding-left: 40px;
+    font-size: clamp(1.25rem, 2.4vw, 1.8rem);
+    border-left: 2px solid var(--ciel);
+    padding-left: 1.4rem;
     margin-bottom: 2rem;
     font-weight: 300;
 }
 
-/* Grids */
+.section-header {
+    margin-bottom: 2.5rem;
+    max-width: 40rem;
+}
+
+.section-header h2 {
+    font-size: clamp(2.4rem, 5vw, 3.6rem);
+    line-height: 0.95;
+    margin: 0.35rem 0 0.75rem;
+}
+
+.section-header p {
+    color: var(--color-text-secondary);
+}
+
+.section-footer {
+    margin-top: 2rem;
+}
+
+.manifesto-stats {
+    display: flex;
+    gap: 2.5rem;
+    margin-top: 2rem;
+}
+
+.stat-item span {
+    display: block;
+    font-size: 2.8rem;
+    line-height: 1;
+}
+
+.stat-item p {
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+}
+
+.story-card-mini {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    background: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+    min-height: 220px;
+}
+
+.story-card-mini .story-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.story-card-mini .story-details {
+    padding: 1.25rem 1.4rem;
+}
+
+.story-card-mini .story-date {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+}
+
+.btn-text {
+    display: inline-block;
+    margin-top: 0.8rem;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--color-primary);
+}
+
 .stories-grid-mini {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -408,10 +489,141 @@
 
     .hero-cta {
         flex-direction: column;
+        align-items: flex-start;
         gap: 1rem;
     }
 
-    .manifesto-grid {
+    .manifesto-grid,
+    .stories-grid-mini,
+    .story-card-mini {
         grid-template-columns: 1fr;
+    }
+}
+
+.artists-strip {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.artist-home-card {
+    display: block;
+    background: var(--color-bg-light);
+    border: 1px solid var(--color-border);
+}
+
+.artist-home-card img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+}
+
+.artist-home-card div {
+    padding: 1.1rem 1.2rem 1.4rem;
+}
+
+.artist-home-card span {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--color-text-secondary);
+    font-size: 0.85rem;
+}
+
+.gallery-invite {
+    margin: 0 5% var(--spacing-lg);
+    padding: var(--spacing-lg) 8%;
+    background: var(--color-accent);
+    color: var(--ivoire);
+    text-align: left;
+}
+
+.gallery-invite h2 {
+    font-size: clamp(2.6rem, 6vw, 4.5rem);
+    max-width: 12ch;
+    line-height: 0.95;
+    margin: 0.75rem 0 1rem;
+}
+
+.gallery-invite .eyebrow {
+    color: var(--ciel);
+}
+
+.gallery-invite p {
+    max-width: 32rem;
+    color: var(--aile);
+    margin-bottom: 1.75rem;
+}
+
+.gallery-invite .btn-primary {
+    background: var(--ciel);
+    color: var(--encre);
+    border-color: var(--ciel);
+}
+
+.gallery-invite .btn-primary:hover {
+    background: transparent;
+    color: var(--ciel);
+    border-color: var(--ciel);
+}
+
+@media (max-width: 767px) {
+    .hero {
+        height: auto;
+        min-height: calc(100svh - 72px);
+        align-items: flex-end;
+        padding-bottom: 3rem;
+    }
+
+    .hero-coordinates {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .btn-luxury-primary,
+    .btn-luxury-secondary {
+        width: 100%;
+    }
+
+    .story-card-mini {
+        grid-template-columns: 1fr;
+    }
+
+    .story-card-mini .story-image img {
+        height: 220px;
+    }
+
+    .artists-strip {
+        grid-template-columns: 1fr;
+    }
+
+    .manifesto-image-container {
+        height: auto;
+        aspect-ratio: 4 / 5;
+        box-shadow: 8px 8px 0 rgba(105, 198, 242, 0.35);
+    }
+
+    .manifesto-stats {
+        flex-wrap: wrap;
+        gap: 1.25rem;
+    }
+
+    .gallery-invite {
+        margin: 0;
+        padding: 2.5rem 1.25rem;
+    }
+
+    .btn-luxury-primary,
+    .btn-luxury-secondary {
+        letter-spacing: 0.06em;
+        padding: 0.95rem 1rem;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    .artists-strip {
+        grid-template-columns: 1fr 1fr;
     }
 }

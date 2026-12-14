@@ -1,16 +1,19 @@
+import { useEffect } from 'react';
 import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { CartProvider } from './context/CartContext';
 import { ThemeProvider } from './context/ThemeContext';
+import { LanguageProvider, useLanguage } from './context/LanguageContext';
+import { ContentProvider } from './contexts/ContentContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/layout/Navbar';
 import Home from './pages/Home';
-import Gallery from './pages/Gallery';
 import ArtworkDetail from './pages/ArtworkDetail';
 import Artists from './pages/Artists';
 import Journal from './pages/Journal';
 import Checkout from './pages/Checkout';
-import Admin from './pages/Admin';
+import AdminApp from './admin/AdminApp';
 import Contact from './pages/Contact';
+import About from './pages/About';
 import FullGallery from './pages/FullGallery';
 import ArtistProfile from './pages/ArtistProfile';
 import JournalDetail from './pages/JournalDetail';
@@ -39,24 +42,8 @@ const ProtectedRoute = ({ children }) => {
   return children;
 };
 
-// Component to protect admin routes
-const AdminRoute = ({ children }) => {
-  const { currentUser, loading } = useAuth();
-  const location = useLocation();
-
-  if (loading) return null;
-
-  if (!currentUser || currentUser.role !== 'admin') {
-    return <Navigate to="/" replace />;
-  }
-
-  return children;
-};
-
-// Component to protect delivery routes
 const DeliveryRoute = ({ children }) => {
   const { currentUser, loading } = useAuth();
-  const location = useLocation();
 
   if (loading) return null;
 
@@ -67,85 +54,83 @@ const DeliveryRoute = ({ children }) => {
   return children;
 };
 
-// Component to prevent admins from accessing public pages
-const AdminExclusiveRoute = ({ children }) => {
-  const { currentUser, loading } = useAuth();
+function DocumentTitle() {
+  const { pathname } = useLocation();
+  const { t } = useLanguage();
 
-  if (loading) return null;
+  useEffect(() => {
+    if (pathname.startsWith('/admin')) {
+      document.title = 'Administration — Elikia Arts';
+      return;
+    }
+    const titles = {
+      '/': t.meta.home,
+      '/gallery': t.meta.gallery,
+      '/artists': t.meta.artists,
+      '/journal': t.meta.news,
+      '/a-propos': t.meta.about,
+      '/contact': t.meta.contact
+    };
+    const match = Object.keys(titles).find((path) => path === pathname)
+      || (pathname.startsWith('/artwork/') ? t.meta.artwork : null)
+      || (pathname.startsWith('/journal/') ? t.meta.news : null)
+      || (pathname.startsWith('/artist/') ? t.meta.artists : null);
+    document.title = titles[pathname] || match || 'Elikia Arts';
+  }, [pathname, t]);
 
-  // If user is admin, redirect them to admin space
-  if (currentUser && currentUser.role === 'admin') {
-    return <Navigate to="/admin" replace />;
-  }
+  return null;
+}
 
-  return children;
-};
+function Shell() {
+  const { pathname } = useLocation();
+  const isAdmin = pathname.startsWith('/admin');
+
+  return (
+    <div className="app-container">
+      {!isAdmin && <Navbar />}
+      {!isAdmin && <CartDrawer />}
+      <main className="content">
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/gallery" element={<FullGallery />} />
+          <Route path="/artwork/:id" element={<ArtworkDetail />} />
+          <Route path="/artists" element={<Artists />} />
+          <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
+          <Route path="/admin/*" element={<AdminApp />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="/a-propos" element={<About />} />
+          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/signup" element={<Signup />} />
+          <Route path="/artist/:id" element={<ArtistProfile />} />
+          <Route path="/journal" element={<Journal />} />
+          <Route path="/journal/:id" element={<JournalDetail />} />
+          <Route path="/tracking" element={<OrderTracking />} />
+          <Route path="/delivery" element={<DeliveryRoute><DeliveryPanel /></DeliveryRoute>} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<Terms />} />
+        </Routes>
+      </main>
+      {!isAdmin && <Footer />}
+    </div>
+  );
+}
 
 function App() {
   return (
     <ThemeProvider>
-      <AuthProvider>
-        <CartProvider>
-          <Router>
-            <div className="app-container">
-              <Navbar />
-              <CartDrawer />
-              <main className="content">
-                <Routes>
-                  <Route path="/" element={<AdminExclusiveRoute><Home /></AdminExclusiveRoute>} />
-                  <Route path="/gallery" element={<AdminExclusiveRoute><FullGallery /></AdminExclusiveRoute>} />
-                  <Route path="/artwork/:id" element={<AdminExclusiveRoute><ArtworkDetail /></AdminExclusiveRoute>} />
-                  <Route path="/artists" element={<AdminExclusiveRoute><Artists /></AdminExclusiveRoute>} />
-                  <Route
-                    path="/checkout"
-                    element={
-                      <ProtectedRoute>
-                        <Checkout />
-                      </ProtectedRoute>
-                    }
-                  />
-                  <Route
-                    path="/admin"
-                    element={
-                      <AdminRoute>
-                        <Admin />
-                      </AdminRoute>
-                    }
-                  />
-                  <Route path="/contact" element={<AdminExclusiveRoute><Contact /></AdminExclusiveRoute>} />
-                  <Route
-                    path="/profile"
-                    element={
-                      <ProtectedRoute>
-                        <AdminExclusiveRoute>
-                          <Profile />
-                        </AdminExclusiveRoute>
-                      </ProtectedRoute>
-                    }
-                  />
-                  <Route path="/login" element={<Login />} />
-                  <Route path="/signup" element={<Signup />} />
-                  <Route path="/artist/:id" element={<AdminExclusiveRoute><ArtistProfile /></AdminExclusiveRoute>} />
-                  <Route path="/journal" element={<AdminExclusiveRoute><Journal /></AdminExclusiveRoute>} />
-                  <Route path="/journal/:id" element={<AdminExclusiveRoute><JournalDetail /></AdminExclusiveRoute>} />
-                  <Route path="/tracking" element={<OrderTracking />} />
-                  <Route
-                    path="/delivery"
-                    element={
-                      <DeliveryRoute>
-                        <DeliveryPanel />
-                      </DeliveryRoute>
-                    }
-                  />
-                  <Route path="/privacy" element={<PrivacyPolicy />} />
-                  <Route path="/terms" element={<Terms />} />
-                </Routes>
-              </main>
-              <Footer />
-            </div>
-          </Router>
-        </CartProvider>
-      </AuthProvider>
+      <LanguageProvider>
+        <ContentProvider>
+          <AuthProvider>
+            <CartProvider>
+              <Router>
+                <DocumentTitle />
+                <Shell />
+              </Router>
+            </CartProvider>
+          </AuthProvider>
+        </ContentProvider>
+      </LanguageProvider>
     </ThemeProvider>
   );
 }

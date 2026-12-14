@@ -2,13 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowRight, Instagram, Globe } from 'lucide-react';
-import { artists as localArtists } from '../data/mockData';
-import { useFirestoreConfig } from '../hooks/useFirestore';
+import { useContent } from '../contexts/ContentContext';
+import { useLanguage } from '../context/LanguageContext';
 import './Artists.css';
 
 const Artists = () => {
-    const { data: dbArtists, loading } = useFirestoreConfig('artists');
-    const artists = dbArtists && dbArtists.length > 0 ? dbArtists : localArtists;
+    const { t } = useLanguage();
+    const copy = t.artists;
+    const { publishedArtists } = useContent();
+    const artists = publishedArtists;
 
     const containerVariants = {
         hidden: { opacity: 0 },
@@ -36,9 +38,9 @@ const Artists = () => {
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                 >
-                    Les Créateurs de <span className="highlight-text">Vibrations</span>
+                    {copy.title}
                 </motion.h1>
-                <p>Rencontrez les voix singulières qui composent le collectif Elikia Art.</p>
+                <p>{copy.text}</p>
             </header>
 
             <motion.div
@@ -47,12 +49,7 @@ const Artists = () => {
                 initial="hidden"
                 animate="visible"
             >
-                {loading ? (
-                    <div className="text-center w-full col-span-3">
-                        <p>Chargement des artistes...</p>
-                    </div>
-                ) : (
-                    artists.map((artist) => (
+                {artists.map((artist) => (
                         <motion.article
                             key={artist.id}
                             className="artist-card-pro glass"
@@ -73,7 +70,7 @@ const Artists = () => {
                                 </div>
 
                                 <p className="artist-bio-short">
-                                    {artist.bio ? artist.bio.substring(0, 100) : ''}...
+                                    {artist.bio ? artist.bio.substring(0, 140) : ''}{artist.bio && artist.bio.length > 140 ? '…' : ''}
                                 </p>
 
                                 <div className="artist-meta">
@@ -85,18 +82,21 @@ const Artists = () => {
 
                                 <div className="card-actions">
                                     <Link to={`/artist/${artist.id}`} className="btn-discover">
-                                        <span>Voir le Profil</span>
+                                        <span>{copy.view}</span>
                                         <ArrowRight size={16} />
                                     </Link>
                                     <div className="social-links">
-                                        <button className="social-btn"><Instagram size={18} /></button>
-                                        <button className="social-btn"><Globe size={18} /></button>
+                                        {artist.instagram && (
+                                            <a className="social-btn" href={artist.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18} /></a>
+                                        )}
+                                        {artist.website && (
+                                            <a className="social-btn" href={artist.website} target="_blank" rel="noreferrer" aria-label="Site"><Globe size={18} /></a>
+                                        )}
                                     </div>
                                 </div>
                             </div>
                         </motion.article>
-                    ))
-                )}
+                ))}
             </motion.div>
         </main>
     );

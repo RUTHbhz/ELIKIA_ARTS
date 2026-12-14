@@ -8,8 +8,9 @@
 }
 
 .admin-sidebar-new {
-    background: var(--color-bg-secondary);
-    border-right: 1px solid var(--color-border);
+    background: #0B1014;
+    color: #F5F0E8;
+    border-right: 1px solid rgba(217, 198, 172, 0.18);
     padding: 2.5rem 1.5rem;
     display: flex;
     flex-direction: column;
@@ -36,7 +37,7 @@
 .sidebar-nav button {
     background: transparent;
     border: none;
-    color: var(--color-text-secondary);
+    color: #D9C6AC;
     padding: 1rem 1.25rem;
     border-radius: 12px;
     display: flex;
@@ -335,6 +336,11 @@
     gap: 1.75rem;
     max-height: 70vh;
     overflow-y: auto;
+}
+
+.site-form {
+    max-width: 760px;
+    max-height: none;
 }
 
 .form-group {

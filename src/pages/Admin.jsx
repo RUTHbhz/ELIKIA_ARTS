@@ -3,9 +3,10 @@ import { useFirestoreConfig } from '../hooks/useFirestore';
 import { db } from '../config/firebase';
 import { collection, addDoc, updateDoc, deleteDoc, doc, setDoc } from 'firebase/firestore';
 import { seedDatabase } from '../utils/seedDatabase';
+import { siteDefaults } from '../data/siteDefaults';
 import {
     Plus, Edit2, Trash2, LayoutDashboard, Palette, Users,
-    BookOpen, Calendar, ShoppingBag, Database, X, Save, UserCheck, Truck, ShieldAlert
+    BookOpen, ShoppingBag, Database, X, Save, UserCheck, Truck, ShieldAlert, FileText, Inbox
 } from 'lucide-react';
 import './Admin.css';
 
@@ -23,6 +24,17 @@ const Admin = () => {
     const { data: stories } = useFirestoreConfig('journal');
     const { data: users } = useFirestoreConfig('users');
     const { data: orders } = useFirestoreConfig('orders');
+    const { data: inquiries } = useFirestoreConfig('inquiries');
+    const { data: siteDocs } = useFirestoreConfig('siteContent');
+    const siteDoc = siteDocs.find((item) => item.id === 'public');
+    const [siteDraft, setSiteDraft] = useState(null);
+    const [siteSaved, setSiteSaved] = useState(false);
+    const siteForm = siteDraft || { ...siteDefaults, ...(siteDoc || {}) };
+
+    const updateSiteField = (event) => {
+        const { name, value } = event.target;
+        setSiteDraft({ ...siteForm, [name]: value });
+    };
 
     const handleSeedDatabase = async () => {
         if (window.confirm('Initialize with demo data? This will add many items.')) {
@@ -51,9 +63,9 @@ const Admin = () => {
         } else {
             // Default empty schemas
             const defaults = {
-                artwork: { title: '', artist: '', price: '', image: '', theme: 'Resilience', description: '' },
-                artist: { name: '', role: '', specialty: '', bio: '', portrait: '' },
-                story: { title: '', author: '', date: new Date().toLocaleDateString(), excerpt: '', content: '', image: '' },
+                artwork: { title: '', artist: '', price: '', image: '', theme: 'Identité', description: '', technique: '', dimensions: '', year: '' },
+                artist: { name: '', role: '', specialty: '', bio: '', portrait: '', instagram: '', email: '', website: '' },
+                story: { title: '', author: '', date: new Date().toLocaleDateString('fr-FR'), excerpt: '', content: '', image: '', category: 'Article' },
                 user: { displayName: '', email: '', role: 'client' }
             };
             setFormData(defaults[type] || {});
@@ -74,7 +86,8 @@ const Admin = () => {
         try {
             if (editingItem) {
                 // Remove ID from data before sending to Firestore
-                const { id, ...updateData } = formData;
+                const updateData = { ...formData };
+                delete updateData.id;
                 await updateDoc(doc(db, collectionName, editingItem.id), updateData);
             } else {
                 if (modalType === 'user' && formData.uid) {
@@ -220,6 +233,88 @@ const Admin = () => {
         </div>
     );
 
+    const saveSiteContent = async (event) => {
+        event.preventDefault();
+        const payload = { ...siteForm };
+        delete payload.id;
+        await setDoc(doc(db, 'siteContent', 'public'), payload, { merge: true });
+        setSiteSaved(true);
+    };
+
+    const renderSiteContent = () => (
+        <form className="admin-form site-form" onSubmit={saveSiteContent}>
+            {[
+                ['heroKicker', 'Accroche'],
+                ['heroTitle', 'Titre principal'],
+                ['heroAccent', 'Phrase d\'identité'],
+                ['heroSubtitle', 'Texte de la bannière', true],
+                ['manifestoTitle', 'Titre de présentation'],
+                ['manifestoLead', 'Introduction', true],
+                ['manifestoBody', 'Présentation du collectif', true],
+                ['aboutHistory', 'Histoire', true],
+                ['aboutVision', 'Vision', true],
+                ['aboutMission', 'Mission', true],
+                ['aboutValues', 'Valeurs (une par ligne)', true],
+                ['aboutObjectives', 'Objectifs (un par ligne)', true],
+                ['aboutEngagement', 'Engagement', true],
+                ['addressLine1', 'Adresse'],
+                ['addressLine2', 'Localité'],
+                ['email', 'E-mail'],
+                ['phone', 'Téléphone'],
+                ['instagram', 'Instagram'],
+                ['facebook', 'Facebook']
+            ].map(([name, label, long]) => (
+                <div className="form-group" key={name}>
+                    <label>{label}</label>
+                    {long ? (
+                        <textarea name={name} rows="4" value={siteForm[name] || ''} onChange={updateSiteField} />
+                    ) : (
+                        <input name={name} value={siteForm[name] || ''} onChange={updateSiteField} />
+                    )}
+                </div>
+            ))}
+            <button className="btn btn-primary" type="submit"><Save size={16} /> Enregistrer les textes</button>
+            {siteSaved && <p>Textes enregistrés. Ils apparaissent sur le site public.</p>}
+        </form>
+    );
+
+    const renderInquiries = () => (
+        <div className="admin-content-section animate-fade">
+            <header className="section-header-admin">
+                <h3>Messages, acquisitions, expositions</h3>
+            </header>
+            <div className="table-responsive">
+                <table className="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Nom</th>
+                            <th>Type</th>
+                            <th>E-mail</th>
+                            <th>Message</th>
+                            <th>Statut</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {inquiries.map((item) => (
+                            <tr key={item.id}>
+                                <td><strong>{item.name}</strong>{item.artwork ? <div>{item.artwork}</div> : null}</td>
+                                <td>{item.type}</td>
+                                <td>{item.email}</td>
+                                <td>{item.message}</td>
+                                <td>{item.status || 'nouvelle'}</td>
+                                <td className="actions-cell">
+                                    <button className="icon-btn edit" type="button" onClick={() => updateDoc(doc(db, 'inquiries', item.id), { status: 'traitee' })}>Traité</button>
+                                    <button className="icon-btn delete" type="button" onClick={() => handleDelete('inquiries', item.id)}><Trash2 size={16} /></button>
+                                </td>
+                            </tr>
+                        ))}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    );
+
     return (
         <div className="admin-workspace">
             <aside className="admin-sidebar-new">
@@ -236,7 +331,13 @@ const Admin = () => {
                             <Users size={20} /> <span>Artistes</span>
                         </button>
                         <button className={activeTab === 'journal' ? 'active' : ''} onClick={() => setActiveTab('journal')}>
-                            <BookOpen size={20} /> <span>Journal</span>
+                            <BookOpen size={20} /> <span>Actualités</span>
+                        </button>
+                        <button className={activeTab === 'content' ? 'active' : ''} onClick={() => setActiveTab('content')}>
+                            <FileText size={20} /> <span>Textes du site</span>
+                        </button>
+                        <button className={activeTab === 'inquiries' ? 'active' : ''} onClick={() => setActiveTab('inquiries')}>
+                            <Inbox size={20} /> <span>Demandes</span>
                         </button>
                         <button className={activeTab === 'users' ? 'active' : ''} onClick={() => setActiveTab('users')}>
                             <UserCheck size={20} /> <span>Communauté</span>
@@ -259,7 +360,9 @@ const Admin = () => {
                         {activeTab === 'dashboard' && 'Vue d\'ensemble'}
                         {activeTab === 'artworks' && 'Gestion de la Galerie'}
                         {activeTab === 'artists' && 'Profils des Artistes'}
-                        {activeTab === 'journal' && 'Rédaction du Journal'}
+                        {activeTab === 'journal' && 'Activités et actualités'}
+                        {activeTab === 'content' && 'Textes du site'}
+                        {activeTab === 'inquiries' && 'Demandes reçues'}
                         {activeTab === 'users' && 'Administration des Utilisateurs'}
                         {activeTab === 'orders' && 'Commandes & Ventes'}
                     </h2>
@@ -271,6 +374,8 @@ const Admin = () => {
                     {activeTab === 'artworks' && renderTable(artworks, 'artwork', 'artworks')}
                     {activeTab === 'artists' && renderTable(artists, 'artist', 'artists')}
                     {activeTab === 'journal' && renderTable(stories, 'story', 'journal')}
+                    {activeTab === 'content' && renderSiteContent()}
+                    {activeTab === 'inquiries' && renderInquiries()}
                     {activeTab === 'users' && renderTable(users, 'user', 'users')}
                     {activeTab === 'orders' && renderTable(orders, 'order', 'orders')}
                 </div>
@@ -305,11 +410,27 @@ const Admin = () => {
                                     <div className="form-group">
                                         <label>Thème artistique</label>
                                         <select name="theme" value={formData.theme || ''} onChange={handleInputChange}>
-                                            <option value="Resilience">Resilience</option>
+                                            <option value="Resilience">Résilience</option>
                                             <option value="Liberté">Liberté</option>
                                             <option value="Identité">Identité</option>
                                             <option value="Exploration">Exploration</option>
                                         </select>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Technique</label>
+                                        <input name="technique" value={formData.technique || ''} onChange={handleInputChange} placeholder="Huile sur toile" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Dimensions</label>
+                                        <input name="dimensions" value={formData.dimensions || ''} onChange={handleInputChange} placeholder="100x120cm" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Année</label>
+                                        <input name="year" value={formData.year || ''} onChange={handleInputChange} placeholder="2026" />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Description</label>
+                                        <textarea name="description" rows="4" value={formData.description || ''} onChange={handleInputChange} />
                                     </div>
                                 </>
                             )}
@@ -335,17 +456,44 @@ const Admin = () => {
                                         <label>URL du Portrait</label>
                                         <input name="portrait" placeholder="https://..." value={formData.portrait || ''} onChange={handleInputChange} required />
                                     </div>
+                                    <div className="form-group">
+                                        <label>E-mail professionnel</label>
+                                        <input name="email" value={formData.email || ''} onChange={handleInputChange} />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Instagram</label>
+                                        <input name="instagram" placeholder="https://instagram.com/..." value={formData.instagram || ''} onChange={handleInputChange} />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Site web</label>
+                                        <input name="website" placeholder="https://..." value={formData.website || ''} onChange={handleInputChange} />
+                                    </div>
                                 </>
                             )}
                             {modalType === 'story' && (
                                 <>
                                     <div className="form-group">
-                                        <label>Titre de l'article</label>
-                                        <input name="title" placeholder="Ex: L'art comme vecteur de paix" value={formData.title || ''} onChange={handleInputChange} required />
+                                        <label>Titre</label>
+                                        <input name="title" value={formData.title || ''} onChange={handleInputChange} required />
                                     </div>
                                     <div className="form-group">
                                         <label>Auteur</label>
-                                        <input name="author" placeholder="Ex: Rédaction Elikia" value={formData.author || ''} onChange={handleInputChange} required />
+                                        <input name="author" value={formData.author || ''} onChange={handleInputChange} required />
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Catégorie</label>
+                                        <select name="category" value={formData.category || 'Article'} onChange={handleInputChange}>
+                                            <option value="Exposition">Exposition</option>
+                                            <option value="Atelier">Atelier</option>
+                                            <option value="Vernissage">Vernissage</option>
+                                            <option value="Événement">Événement</option>
+                                            <option value="Projet">Projet communautaire</option>
+                                            <option value="Article">Article</option>
+                                        </select>
+                                    </div>
+                                    <div className="form-group">
+                                        <label>Date</label>
+                                        <input name="date" value={formData.date || ''} onChange={handleInputChange} />
                                     </div>
                                     <div className="form-group">
                                         <label>Résumé / Extrait</label>

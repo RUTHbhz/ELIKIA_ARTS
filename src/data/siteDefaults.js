@@ -1,0 +1,21 @@
+export const siteDefaults = {
+    heroKicker: "Collectif d'artistes peintres · Kivu",
+    heroTitle: "Elikia Arts",
+    heroAccent: "Art, identité et expression du Kivu.",
+    heroSubtitle: "Un collectif d'artistes peintres originaires du Kivu. Ils explorent les couleurs, les formes, les émotions et les réalités humaines à travers leurs créations.",
+    manifestoTitle: "L'esprit du collectif",
+    manifestoLead: "Elikia Arts rassemble des peintres du Kivu autour d'une même exigence : laisser l'œuvre parler, avec justesse et présence.",
+    manifestoBody: "La peinture y est une pratique vivante. Chaque toile porte une technique, une mémoire et un regard. Le collectif existe pour montrer ce travail, présenter les artistes et ouvrir la rencontre avec les amateurs, les collectionneurs et les partenaires.",
+    addressLine1: "Goma, Nord-Kivu",
+    addressLine2: "République démocratique du Congo",
+    email: "contact@elikia-art.com",
+    phone: "+243 000 000 000",
+    instagram: "https://instagram.com",
+    facebook: "https://facebook.com",
+    aboutHistory: "Elikia Arts est un collectif d'artistes peintres talentueux originaires du Kivu. Passionnés par l'art plastique, ses artistes explorent les couleurs, les formes, les émotions et les réalités humaines à travers leurs créations.",
+    aboutVision: "Faire de la peinture du Kivu une présence claire et durable : visible, documentée, et reçue avec le même soin qu'une galerie contemporaine.",
+    aboutMission: "Présenter les œuvres et les artistes, garder une trace des activités du collectif, et relier ce travail à celles et ceux qui souhaitent le regarder, l'acquérir ou le soutenir.",
+    aboutValues: "L'œuvre au centre\nUne identité assumée, celle du Kivu\nUne présentation sobre, précise, respectueuse\nLa solidarité entre les artistes du collectif",
+    aboutObjectives: "Offrir un catalogue clair des tableaux\nDonner à chaque artiste une page à sa mesure\nRendre visibles expositions, ateliers et projets\nFaciliter les demandes d'acquisition, d'exposition et de collaboration",
+    aboutEngagement: "Elikia Arts s'engage dans la promotion de l'art au Kivu : montrer le travail des peintres, créer des occasions de rencontre, et transmettre une image juste du collectif, ici et au-delà."
+};

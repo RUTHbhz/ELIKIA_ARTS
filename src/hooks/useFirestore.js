@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { collection, onSnapshot, query, where, orderBy } from 'firebase/firestore';
+import { collection, doc, onSnapshot, query, where, orderBy } from 'firebase/firestore';
 import { db } from '../config/firebase';
 
 export const useFirestoreConfig = (collectionName, conditions = [], orderByField = null) => {
@@ -38,4 +38,25 @@ export const useFirestoreConfig = (collectionName, conditions = [], orderByField
     }, [collectionName, JSON.stringify(conditions), orderByField]);
 
     return { data, loading, error };
+};
+
+export const useDocument = (collectionName, documentId) => {
+    const [data, setData] = useState(null);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        if (!collectionName || !documentId) return undefined;
+
+        const unsubscribe = onSnapshot(doc(db, collectionName, documentId), (snapshot) => {
+            setData(snapshot.exists() ? { id: snapshot.id, ...snapshot.data() } : null);
+            setLoading(false);
+        }, () => {
+            setData(null);
+            setLoading(false);
+        });
+
+        return () => unsubscribe();
+    }, [collectionName, documentId]);
+
+    return { data, loading };
 };

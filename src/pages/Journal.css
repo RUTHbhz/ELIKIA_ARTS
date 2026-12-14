@@ -1,15 +1,41 @@
 .journal-page {
-    padding-top: var(--spacing-xl);
+    padding-top: 2.5rem;
 }
 
-.journal-header {
-    text-align: center;
-    margin-bottom: var(--spacing-lg);
+.journal-header h1 {
+    font-size: clamp(3rem, 6vw, 4.6rem);
+    margin: 0.4rem 0 0.8rem;
+    font-weight: 500;
+}
+
+.journal-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 1.75rem;
+}
+
+.journal-filters .filter-btn {
+    background: none;
+    border: none;
+    border-bottom: 1px solid transparent;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 0.72rem;
+    padding: 0.45rem 0.7rem;
+    cursor: pointer;
+}
+
+.journal-filters .filter-btn.active {
+    color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
 }
 
 .stories-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
     gap: var(--spacing-lg);
 }
 

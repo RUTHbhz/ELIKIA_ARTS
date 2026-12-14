@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import { Menu, X, ShoppingBag, User } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { useAuth } from '../../context/AuthContext';
+import { useContent } from '../../contexts/ContentContext';
+import { useLanguage } from '../../context/LanguageContext';
 import ThemeToggle from '../ui/ThemeToggle';
 import logo from '../../assets/images/logo.jpeg';
 import './Navbar.css';
@@ -10,14 +12,16 @@ import './Navbar.css';
 const Navbar = () => {
     const { cartCount, setIsCartOpen } = useCart();
     const { currentUser, logout } = useAuth();
+    const { settings } = useContent();
+    const { lang, setLang, t } = useLanguage();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
 
     return (
         <nav className="navbar glass">
             <div className="nav-container">
                 <div className="nav-logo">
-                    <img src={logo} alt="Elikia Art Logo" className="logo-img" />
-                    <span className="serif">ELIKIA ART</span>
+                    <img src={settings.logo || logo} alt="Elikia Arts" className="logo-img" />
+                    <span className="serif">{settings.siteName || 'ELIKIA ARTS'}</span>
                 </div>
 
                 <div className={`nav-links ${isMenuOpen ? 'mobile-open' : ''}`}>
@@ -33,16 +37,21 @@ const Navbar = () => {
                         </>
                     ) : (
                         <>
-                            <Link to="/" onClick={() => setIsMenuOpen(false)}>Accueil</Link>
-                            <Link to="/gallery" onClick={() => setIsMenuOpen(false)}>Galerie</Link>
-                            <Link to="/artists" onClick={() => setIsMenuOpen(false)}>Artistes</Link>
-                            <Link to="/journal" onClick={() => setIsMenuOpen(false)}>Histoires</Link>
-                            <Link to="/tracking" onClick={() => setIsMenuOpen(false)}>Suivi</Link>
+                            <NavLink to="/" end onClick={() => setIsMenuOpen(false)}>{t.nav.home}</NavLink>
+                            <NavLink to="/gallery" onClick={() => setIsMenuOpen(false)}>{t.nav.gallery}</NavLink>
+                            <NavLink to="/artists" onClick={() => setIsMenuOpen(false)}>{t.nav.artists}</NavLink>
+                            <NavLink to="/journal" onClick={() => setIsMenuOpen(false)}>{t.nav.news}</NavLink>
+                            <NavLink to="/a-propos" onClick={() => setIsMenuOpen(false)}>{t.nav.about}</NavLink>
+                            <NavLink to="/contact" onClick={() => setIsMenuOpen(false)}>{t.nav.contact}</NavLink>
                         </>
                     )}
                 </div>
 
                 <div className="nav-actions">
+                    <div className="lang-switch" role="group" aria-label="Langue">
+                        <button type="button" className={lang === 'fr' ? 'active' : ''} onClick={() => setLang('fr')}>FR</button>
+                        <button type="button" className={lang === 'en' ? 'active' : ''} onClick={() => setLang('en')}>EN</button>
+                    </div>
                     <ThemeToggle />
 
                     {currentUser ? (
