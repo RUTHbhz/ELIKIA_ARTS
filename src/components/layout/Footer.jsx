@@ -34,7 +34,6 @@ const Footer = () => {
                     </div>
                     <div className="links-column">
                         <h4 className="serif">{copy.visit}</h4>
-                        <Link to="/a-propos">{t.nav.about}</Link>
                         <Link to="/contact?sujet=exhibition">{t.contact.types.exhibition}</Link>
                         <Link to="/contact?sujet=acquisition">{t.contact.types.acquisition}</Link>
                     </div>

@@ -507,26 +507,55 @@
 }
 
 .artist-home-card {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
     background: var(--color-bg-light);
     border: 1px solid var(--color-border);
+    box-shadow: 8px 8px 0 rgba(105, 198, 242, 0.28);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
 
-.artist-home-card img {
+.artist-home-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 10px 12px 0 rgba(105, 198, 242, 0.45);
+}
+
+.artist-home-frame {
+    background: var(--color-bg-secondary);
+    overflow: hidden;
+}
+
+.artist-home-frame img {
     width: 100%;
     aspect-ratio: 4 / 5;
     object-fit: cover;
 }
 
-.artist-home-card div {
-    padding: 1.1rem 1.2rem 1.4rem;
+.artist-home-copy {
+    padding: 1.15rem 1.25rem 1.35rem;
+    border-top: 3px solid var(--ciel);
 }
 
-.artist-home-card span {
+.artist-home-copy p {
+    margin: 0;
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-primary);
+    font-weight: 700;
+}
+
+.artist-home-copy h3 {
+    margin: 0.35rem 0 0.2rem;
+    font-size: clamp(1.6rem, 2vw, 2rem);
+    line-height: 1;
+}
+
+.artist-home-copy span {
     display: block;
-    margin-top: 0.35rem;
     color: var(--color-text-secondary);
-    font-size: 0.85rem;
+    font-size: 0.9rem;
 }
 
 .gallery-invite {

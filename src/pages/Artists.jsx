@@ -32,6 +32,7 @@ const Artists = () => {
     return (
         <main className="artists-page container">
             <header className="artists-header">
+                <p className="eyebrow">{copy.kicker}</p>
                 <motion.h1
                     className="serif"
                     initial={{ opacity: 0, y: 20 }}

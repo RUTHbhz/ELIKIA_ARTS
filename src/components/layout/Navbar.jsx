@@ -41,7 +41,6 @@ const Navbar = () => {
                             <NavLink to="/gallery" onClick={() => setIsMenuOpen(false)}>{t.nav.gallery}</NavLink>
                             <NavLink to="/artists" onClick={() => setIsMenuOpen(false)}>{t.nav.artists}</NavLink>
                             <NavLink to="/journal" onClick={() => setIsMenuOpen(false)}>{t.nav.news}</NavLink>
-                            <NavLink to="/a-propos" onClick={() => setIsMenuOpen(false)}>{t.nav.about}</NavLink>
                             <NavLink to="/contact" onClick={() => setIsMenuOpen(false)}>{t.nav.contact}</NavLink>
                         </>
                     )}

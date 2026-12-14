@@ -13,7 +13,6 @@ import Journal from './pages/Journal';
 import Checkout from './pages/Checkout';
 import AdminApp from './admin/AdminApp';
 import Contact from './pages/Contact';
-import About from './pages/About';
 import FullGallery from './pages/FullGallery';
 import ArtistProfile from './pages/ArtistProfile';
 import JournalDetail from './pages/JournalDetail';
@@ -68,7 +67,6 @@ function DocumentTitle() {
       '/gallery': t.meta.gallery,
       '/artists': t.meta.artists,
       '/journal': t.meta.news,
-      '/a-propos': t.meta.about,
       '/contact': t.meta.contact
     };
     const match = Object.keys(titles).find((path) => path === pathname)
@@ -98,7 +96,7 @@ function Shell() {
           <Route path="/checkout" element={<ProtectedRoute><Checkout /></ProtectedRoute>} />
           <Route path="/admin/*" element={<AdminApp />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="/a-propos" element={<About />} />
+          <Route path="/a-propos" element={<Navigate to="/" replace />} />
           <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<Signup />} />

@@ -41,6 +41,7 @@ export function seedState() {
         specialty: artist.specialty || '',
         bio: artist.bio || '',
         portrait: artist.portrait || '',
+        achievements: artist.achievements || [],
         email: artist.email || '',
         instagram: artist.instagram || '',
         website: artist.website || '',
@@ -122,7 +123,15 @@ export function loadState() {
         if (!raw) return seedState();
         const parsed = JSON.parse(raw);
         if (!parsed?.settings || !Array.isArray(parsed.artworks)) return seedState();
-        return { ...parsed, settings: alignBrandColors(parsed.settings) };
+        return {
+            ...parsed,
+            settings: alignBrandColors(parsed.settings),
+            artists: (parsed.artists || []).map((artist) => {
+                if (artist.achievements?.length) return artist;
+                const source = seedArtists.find((item) => String(item.id) === String(artist.id));
+                return source?.achievements ? { ...artist, achievements: source.achievements } : artist;
+            })
+        };
     } catch {
         return seedState();
     }

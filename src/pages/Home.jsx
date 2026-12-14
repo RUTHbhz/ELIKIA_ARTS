@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ContactSection from '../components/sections/ContactSection';
+import AboutStory from '../components/sections/AboutStory';
 import { useLanguage } from '../context/LanguageContext';
 import { useContent } from '../contexts/ContentContext';
 import './Home.css';
@@ -128,6 +129,8 @@ const Home = () => {
                 </div>
             </section>
 
+            <AboutStory />
+
             {/* Gallery Preview Section */}
             <section className="home-gallery-preview container">
                 <header className="section-header">
@@ -165,10 +168,13 @@ const Home = () => {
                 <div className="artists-strip">
                     {featuredArtists.map((artist) => (
                             <Link to={`/artist/${artist.id}`} key={artist.id} className="artist-home-card">
-                                <img src={artist.portrait} alt={artist.name} />
-                                <div>
+                                <div className="artist-home-frame">
+                                    <img src={artist.portrait} alt={artist.name} />
+                                </div>
+                                <div className="artist-home-copy">
+                                    <p>{artist.role}</p>
                                     <h3 className="serif">{artist.name}</h3>
-                                    <span>{artist.specialty || artist.role}</span>
+                                    <span>{artist.specialty}</span>
                                 </div>
                             </Link>
                     ))}

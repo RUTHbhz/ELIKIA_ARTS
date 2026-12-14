@@ -74,7 +74,8 @@
   .gallery-page,
   .artists-page,
   .journal-page,
-  .artwork-detail {
+  .artwork-detail,
+  .artist-profile-page {
     padding-left: 1.1rem;
     padding-right: 1.1rem;
   }

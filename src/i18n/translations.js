@@ -65,7 +65,16 @@ export const translations = {
             title: "Nos artistes",
             text: "Portrait, biographie, spécialité et œuvres de chaque peintre.",
             view: "Voir le portrait",
-            loading: "Chargement des artistes…"
+            loading: "Chargement des artistes…",
+            missing: "Artiste introuvable.",
+            back: "Retour aux artistes",
+            path: "Le parcours",
+            distinctions: "Distinctions",
+            specialty: "Spécialité",
+            contact: "Contact",
+            works: "Les œuvres",
+            worksLead: "Tableaux publiés de",
+            emptyWorks: "Aucune œuvre publiée pour le moment."
         },
         news: {
             kicker: "Vie du collectif",
@@ -205,7 +214,16 @@ export const translations = {
             title: "The artists",
             text: "Portrait, biography, specialty and works of each painter.",
             view: "View the portrait",
-            loading: "Loading artists…"
+            loading: "Loading artists…",
+            missing: "Artist not found.",
+            back: "Back to the artists",
+            path: "The path",
+            distinctions: "Distinctions",
+            specialty: "Specialty",
+            contact: "Contact",
+            works: "The works",
+            worksLead: "Published paintings by",
+            emptyWorks: "No published work yet."
         },
         news: {
             kicker: "Life of the collective",
