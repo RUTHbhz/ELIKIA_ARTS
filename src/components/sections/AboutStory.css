@@ -43,7 +43,7 @@
 .atelier-index,
 .atelier-num {
     font-family: var(--font-serif);
-    color: var(--ciel);
+    color: var(--color-primary);
     line-height: 0.8;
 }
 

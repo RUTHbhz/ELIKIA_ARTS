@@ -84,11 +84,24 @@ export const translations = {
         news: {
             kicker: "Vie du collectif",
             title: "Activités et actualités",
-            text: "Expositions, ateliers, vernissages, événements, projets et articles.",
+            text: "Expositions, ateliers, vernissages et récits d'atelier.",
             all: "Tout",
+            count: "récits",
+            countOne: "récit",
             read: "Lire le récit",
+            also: "Dans l'actualité",
+            related: "À lire aussi",
             empty: "Aucune actualité dans cette catégorie.",
-            back: "Retour aux actualités"
+            missing: "Récit introuvable.",
+            back: "Retour aux actualités",
+            categories: {
+                Article: "Article",
+                Atelier: "Atelier",
+                Exposition: "Exposition",
+                Vernissage: "Vernissage",
+                Événement: "Événement",
+                Projet: "Projet"
+            }
         },
         about: {
             kicker: "Le collectif",
@@ -240,11 +253,24 @@ export const translations = {
         news: {
             kicker: "Life of the collective",
             title: "Activities and news",
-            text: "Exhibitions, workshops, openings, events, projects and articles.",
+            text: "Exhibitions, workshops, openings and studio notes.",
             all: "All",
+            count: "stories",
+            countOne: "story",
             read: "Read the story",
+            also: "In the news",
+            related: "Also read",
             empty: "Nothing in this category yet.",
-            back: "Back to news"
+            missing: "Story not found.",
+            back: "Back to news",
+            categories: {
+                Article: "Article",
+                Atelier: "Workshop",
+                Exposition: "Exhibition",
+                Vernissage: "Opening",
+                Événement: "Event",
+                Projet: "Project"
+            }
         },
         about: {
             kicker: "The collective",

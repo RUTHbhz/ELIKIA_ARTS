@@ -134,9 +134,9 @@
 .coord-point {
     font-size: 0.7rem;
     letter-spacing: 0.4em;
-    color: var(--color-text-secondary);
+    color: var(--aile);
     writing-mode: vertical-rl;
-    opacity: 0.6;
+    opacity: 0.85;
 }
 
 .coord-divider {
@@ -169,7 +169,7 @@
     margin-bottom: 2rem;
     font-size: 0.75rem;
     letter-spacing: 0.4em;
-    color: var(--color-primary);
+    color: var(--ciel);
     font-weight: 700;
 }
 
@@ -307,6 +307,10 @@
     transform: translate(-50%, -50%);
     transition: width 0.6s, height 0.6s;
     pointer-events: none;
+}
+
+.dark-theme .btn-luxury-primary {
+    color: var(--encre);
 }
 
 .btn-luxury-primary:hover {

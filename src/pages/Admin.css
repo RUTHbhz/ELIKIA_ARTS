@@ -20,7 +20,7 @@
 
 .sidebar-brand {
     font-size: 1.8rem;
-    color: var(--color-primary);
+    color: var(--ciel);
     text-align: center;
     letter-spacing: 0.1em;
     margin-bottom: 3.5rem;
@@ -60,6 +60,10 @@
     background: var(--color-primary);
     color: white;
     box-shadow: 0 8px 20px rgba(var(--color-primary-rgb, 90, 200, 250), 0.3);
+}
+
+.dark-theme .sidebar-nav button.active {
+    color: var(--encre);
 }
 
 .sidebar-footer {
@@ -281,6 +285,10 @@
 .icon-btn.edit:hover {
     background: var(--color-primary);
     color: white;
+}
+
+.dark-theme .icon-btn.edit:hover {
+    color: var(--encre);
     border-color: var(--color-primary);
     transform: translateY(-2px);
 }
@@ -425,5 +433,11 @@
     .sidebar-nav button {
         justify-content: center;
         padding: 1.2rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .admin-main-content {
+        padding: 1.1rem;
     }
 }

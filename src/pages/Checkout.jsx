@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { db } from '../config/firebase';
 import { collection, addDoc, serverTimestamp } from 'firebase/firestore';
 import { CreditCard, Smartphone, CheckCircle2, AlertCircle } from 'lucide-react';
@@ -16,6 +17,7 @@ const stripePromise = loadStripe(import.meta.env.VITE_STRIPE_PUBLIC_KEY);
 const Checkout = () => {
     const { cartItems, cartTotal, clearCart } = useCart();
     const { currentUser } = useAuth();
+    const { isDarkMode } = useTheme();
     const [paymentMethod, setPaymentMethod] = useState('card');
     const stripe = useStripe();
     const elements = useElements();
@@ -184,8 +186,8 @@ const Checkout = () => {
                                             style: {
                                                 base: {
                                                     fontSize: '16px',
-                                                    color: '#ffffff',
-                                                    '::placeholder': { color: '#888' },
+                                                    color: isDarkMode ? '#F6F3EE' : '#14181C',
+                                                    '::placeholder': { color: isDarkMode ? '#C9DDF0' : '#4E585E' },
                                                 },
                                                 invalid: { color: '#ff6b6b' },
                                             },

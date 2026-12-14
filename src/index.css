@@ -136,6 +136,12 @@ select {
   font-family: var(--font-sans);
 }
 
+input::placeholder,
+textarea::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 0.8;
+}
+
 .btn {
   padding: 0.95rem 1.6rem;
   font-size: 0.78rem;
@@ -162,6 +168,10 @@ select {
   background: var(--color-primary-deep);
   border-color: var(--color-primary-deep);
   color: var(--ivoire);
+}
+
+.dark-theme .btn-primary {
+  color: var(--encre);
 }
 
 .btn-secondary {

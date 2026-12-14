@@ -95,6 +95,10 @@ button.btn-primary.btn-block {
     box-shadow: none;
 }
 
+.dark-theme button.btn-primary.btn-block {
+    color: var(--encre);
+}
+
 button.btn-primary.btn-block::before {
     display: none;
 }

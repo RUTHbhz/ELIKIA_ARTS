@@ -1,6 +1,9 @@
 .profile-page {
-    padding-top: var(--spacing-md);
-    padding-bottom: var(--spacing-xl);
+    padding: var(--spacing-md) 5% var(--spacing-xl);
+}
+
+.profile-page section {
+    padding: 0;
 }
 
 .profile-header {
@@ -124,7 +127,17 @@
 }
 
 @media (max-width: 768px) {
+    .profile-page {
+        padding-left: 1.1rem;
+        padding-right: 1.1rem;
+    }
+
     .profile-grid {
         grid-template-columns: 1fr;
+    }
+
+    .user-info {
+        align-items: flex-start;
+        gap: 1rem;
     }
 }
