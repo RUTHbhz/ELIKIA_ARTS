@@ -16,7 +16,7 @@ const Home = () => {
     const recentStories = publishedActivities.slice(0, 2);
     const framePortrait = (img) => {
         if (!img?.naturalWidth) return;
-        img.style.objectPosition = img.naturalWidth > img.naturalHeight ? '76% 40%' : 'center 18%';
+        img.style.objectPosition = img.naturalWidth > img.naturalHeight ? '86% 38%' : 'center 18%';
     };
 
     // Animation variants

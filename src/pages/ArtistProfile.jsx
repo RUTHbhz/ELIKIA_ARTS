@@ -4,6 +4,11 @@ import { useContent } from '../contexts/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import './ArtistProfile.css';
 
+const framePortrait = (img) => {
+    if (!img?.naturalWidth) return;
+    img.style.objectPosition = img.naturalWidth > img.naturalHeight ? '86% 38%' : 'center 18%';
+};
+
 const ArtistProfile = () => {
     const { id } = useParams();
     const { t } = useLanguage();
@@ -29,84 +34,100 @@ const ArtistProfile = () => {
         ? artist.achievements
         : (artist.achievements ? String(artist.achievements).split(',').map((item) => item.trim()).filter(Boolean) : []);
 
+    const contacts = [
+        artist.email && { href: `mailto:${artist.email}`, label: artist.email },
+        artist.instagram && { href: artist.instagram, label: 'Instagram', external: true },
+        artist.website && { href: artist.website, label: 'Site', external: true }
+    ].filter(Boolean);
+
     return (
-        <div className="artist-profile-page">
-            <header className="profile-header container">
-                <div className="profile-portrait">
-                    <img src={artist.portrait} alt={artist.name} />
-                </div>
-                <div className="header-info">
-                    <p className="eyebrow">{artist.role}</p>
-                    <h1 className="serif">{artist.name}</h1>
-                    {artist.specialty && <p className="profile-specialty">{artist.specialty}</p>}
-                    {artist.vision && (
-                        <blockquote className="serif">“{artist.vision}”</blockquote>
-                    )}
-                    {achievements.length > 0 && (
-                        <ul className="profile-badges">
-                            {achievements.map((item) => (
-                                <li key={item}>{item}</li>
-                            ))}
-                        </ul>
-                    )}
-                    <Link to="/artists" className="profile-back">{copy.back}</Link>
-                </div>
+        <article className="artist-profile-page">
+            <Link to="/artists" className="profile-back">{copy.back}</Link>
+
+            <header className="monograph-title">
+                <p className="eyebrow">{artist.role}</p>
+                <h1 className="serif">{artist.name}</h1>
+                {artist.specialty && <p className="monograph-matter">{artist.specialty}</p>}
             </header>
 
-            <section className="profile-narrative container">
-                <article className="bio-column">
-                    <h2 className="serif">{copy.path}</h2>
-                    <p>{artist.bio}</p>
-                </article>
-                <aside className="profile-aside">
-                    {achievements.length > 0 && (
-                        <div>
-                            <h3 className="serif">{copy.distinctions}</h3>
-                            <ul>
-                                {achievements.map((item) => <li key={item}>{item}</li>)}
-                            </ul>
-                        </div>
-                    )}
-                    {artist.specialty && (
-                        <div>
-                            <h3 className="serif">{copy.specialty}</h3>
-                            <p>{artist.specialty}</p>
-                        </div>
-                    )}
-                    {(artist.instagram || artist.email || artist.website) && (
-                        <div>
-                            <h3 className="serif">{copy.contact}</h3>
-                            {artist.email && <p><a href={`mailto:${artist.email}`}>{artist.email}</a></p>}
-                            {artist.instagram && <p><a href={artist.instagram} target="_blank" rel="noreferrer">Instagram</a></p>}
-                            {artist.website && <p><a href={artist.website} target="_blank" rel="noreferrer">Site</a></p>}
-                        </div>
-                    )}
-                </aside>
-            </section>
+            <div className="monograph">
+                <figure className="monograph-portrait">
+                    <img
+                        src={artist.portrait}
+                        alt={artist.name}
+                        ref={framePortrait}
+                        onLoad={(event) => framePortrait(event.currentTarget)}
+                    />
+                </figure>
 
-            <section className="profile-works-section container">
-                <header className="section-header">
+                <div className="monograph-copy">
+                    {artist.vision && <blockquote className="serif">“{artist.vision}”</blockquote>}
+                    {artist.bio && (
+                        <div className="monograph-bio">
+                            <h2>{copy.path}</h2>
+                            <p>{artist.bio}</p>
+                        </div>
+                    )}
+                    {achievements.length > 0 && (
+                        <div className="monograph-facts">
+                            <h2>{copy.distinctions}</h2>
+                            <ol>
+                                {achievements.map((item, index) => (
+                                    <li key={item}>
+                                        <span>{String(index + 1).padStart(2, '0')}</span>
+                                        {item}
+                                    </li>
+                                ))}
+                            </ol>
+                        </div>
+                    )}
+                    {contacts.length > 0 && (
+                        <div className="monograph-contact">
+                            <h2>{copy.contact}</h2>
+                            <p>
+                                {contacts.map((item) => (
+                                    <a
+                                        key={item.label}
+                                        href={item.href}
+                                        {...(item.external ? { target: '_blank', rel: 'noreferrer' } : {})}
+                                    >
+                                        {item.label}
+                                    </a>
+                                ))}
+                            </p>
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            <section className="monograph-works">
+                <header>
                     <p className="eyebrow">{copy.works}</p>
-                    <h2 className="serif">{artist.name}</h2>
-                    <p>{copy.worksLead} {artist.name}.</p>
+                    <p className="monograph-count">
+                        <span className="serif">{String(artistWorks.length).padStart(2, '0')}</span>
+                        {artistWorks.length > 1 ? copy.worksCount : copy.worksCountOne}
+                    </p>
                 </header>
                 {artistWorks.length === 0 ? (
-                    <p className="profile-empty">{copy.emptyWorks}</p>
+                    <p className="monograph-empty">{copy.emptyWorks}</p>
                 ) : (
-                    <div className="profile-works">
-                        {artistWorks.map((art) => (
-                            <Link to={`/artwork/${art.id}`} key={art.id} className="profile-work">
-                                <img src={art.image} alt={art.title} />
+                    <div className="monograph-grid">
+                        {artistWorks.map((art, index) => (
+                            <Link to={`/artwork/${art.id}`} key={art.id} className="monograph-piece">
+                                <figure>
+                                    <img src={art.image} alt="" />
+                                </figure>
                                 <div>
+                                    <span>{String(index + 1).padStart(2, '0')}</span>
                                     <h3 className="serif">{art.title}</h3>
-                                    <p>{art.technique}</p>
+                                    {art.technique && <p>{art.technique}</p>}
                                 </div>
                             </Link>
                         ))}
                     </div>
                 )}
             </section>
-        </div>
+        </article>
     );
 };
 

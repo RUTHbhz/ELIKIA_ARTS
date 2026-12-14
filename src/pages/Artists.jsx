@@ -1,104 +1,86 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { ArrowRight, Instagram, Globe } from 'lucide-react';
 import { useContent } from '../contexts/ContentContext';
 import { useLanguage } from '../context/LanguageContext';
 import './Artists.css';
+
+const framePortrait = (img) => {
+    if (!img?.naturalWidth) return;
+    img.style.objectPosition = img.naturalWidth > img.naturalHeight ? '86% 38%' : 'center 18%';
+};
 
 const Artists = () => {
     const { t } = useLanguage();
     const copy = t.artists;
     const { publishedArtists } = useContent();
     const artists = publishedArtists;
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: { staggerChildren: 0.15 }
-        }
-    };
-
-    const cardVariants = {
-        hidden: { opacity: 0, y: 30 },
-        visible: {
-            opacity: 1,
-            y: 0,
-            transition: { duration: 0.8, ease: "easeOut" }
-        }
-    };
+    const [active, setActive] = useState(0);
+    const shown = artists[active] || artists[0];
 
     return (
         <main className="artists-page container">
-            <header className="artists-header">
-                <p className="eyebrow">{copy.kicker}</p>
-                <motion.h1
-                    className="serif"
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
-                >
-                    {copy.title}
-                </motion.h1>
-                <p>{copy.text}</p>
+            <header className="artists-intro">
+                <div>
+                    <p className="eyebrow">{copy.kicker}</p>
+                    <h1 className="serif">{copy.title}</h1>
+                    <p className="artists-lead">{copy.text}</p>
+                </div>
+                <p className="artists-count">
+                    <span className="serif">{String(artists.length).padStart(2, '0')}</span>
+                    {artists.length > 1 ? copy.count : copy.countOne}
+                </p>
             </header>
 
-            <motion.div
-                className="artists-grid"
-                variants={containerVariants}
-                initial="hidden"
-                animate="visible"
-            >
-                {artists.map((artist) => (
-                        <motion.article
-                            key={artist.id}
-                            className="artist-card-pro glass"
-                            variants={cardVariants}
-                            whileHover={{ y: -10 }}
-                        >
-                            <div className="card-visual">
-                                <div className="portrait-frame">
-                                    <img src={artist.portrait} alt={artist.name} />
-                                </div>
-                                <div className="card-overlay"></div>
+            {artists.length === 0 ? (
+                <p className="artists-empty">{copy.loading}</p>
+            ) : (
+                <div className="studio">
+                    <ol className="studio-roll">
+                        {artists.map((artist, index) => (
+                            <li key={artist.id} className={index === active ? 'is-active' : ''}>
+                                <Link
+                                    to={`/artist/${artist.id}`}
+                                    onMouseEnter={() => setActive(index)}
+                                    onFocus={() => setActive(index)}
+                                >
+                                    <img
+                                        className="studio-inline"
+                                        src={artist.portrait}
+                                        alt=""
+                                        ref={framePortrait}
+                                        onLoad={(event) => framePortrait(event.currentTarget)}
+                                    />
+                                    <span className="studio-index">{String(index + 1).padStart(2, '0')}</span>
+                                    <span className="studio-name serif">{artist.name}</span>
+                                    {artist.role && <span className="studio-role">{artist.role}</span>}
+                                    {artist.bio && <span className="studio-excerpt">{artist.bio}</span>}
+                                </Link>
+                            </li>
+                        ))}
+                    </ol>
+
+                    {shown && (
+                        <figure className="studio-stage" aria-hidden="true">
+                            <div className="studio-mat">
+                                <img
+                                    key={shown.id}
+                                    src={shown.portrait}
+                                    alt=""
+                                    ref={framePortrait}
+                                    onLoad={(event) => framePortrait(event.currentTarget)}
+                                />
                             </div>
-
-                            <div className="card-content">
-                                <div className="artist-identity">
-                                    <h2 className="serif">{artist.name}</h2>
-                                    <span className="artist-role">{artist.role}</span>
+                            <figcaption>
+                                <span>{String(active + 1).padStart(2, '0')}</span>
+                                <div>
+                                    <strong className="serif">{shown.name}</strong>
+                                    {shown.specialty && <em>{shown.specialty}</em>}
                                 </div>
-
-                                <p className="artist-bio-short">
-                                    {artist.bio ? artist.bio.substring(0, 140) : ''}{artist.bio && artist.bio.length > 140 ? '…' : ''}
-                                </p>
-
-                                <div className="artist-meta">
-                                    <div className="meta-item">
-                                        <span className="label">Spécialité</span>
-                                        <span className="value">{artist.specialty}</span>
-                                    </div>
-                                </div>
-
-                                <div className="card-actions">
-                                    <Link to={`/artist/${artist.id}`} className="btn-discover">
-                                        <span>{copy.view}</span>
-                                        <ArrowRight size={16} />
-                                    </Link>
-                                    <div className="social-links">
-                                        {artist.instagram && (
-                                            <a className="social-btn" href={artist.instagram} target="_blank" rel="noreferrer" aria-label="Instagram"><Instagram size={18} /></a>
-                                        )}
-                                        {artist.website && (
-                                            <a className="social-btn" href={artist.website} target="_blank" rel="noreferrer" aria-label="Site"><Globe size={18} /></a>
-                                        )}
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.article>
-                ))}
-            </motion.div>
+                            </figcaption>
+                        </figure>
+                    )}
+                </div>
+            )}
         </main>
     );
 };

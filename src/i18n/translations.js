@@ -63,8 +63,10 @@ export const translations = {
         },
         artists: {
             kicker: "Collectif",
-            title: "Nos artistes",
-            text: "Portrait, biographie, spécialité et œuvres de chaque peintre.",
+            title: "Les artistes",
+            text: "Chaque peintre du collectif, son regard et sa matière.",
+            count: "artistes",
+            countOne: "artiste",
             view: "Voir le portrait",
             loading: "Chargement des artistes…",
             missing: "Artiste introuvable.",
@@ -75,6 +77,8 @@ export const translations = {
             contact: "Contact",
             works: "Les œuvres",
             worksLead: "Tableaux publiés de",
+            worksCount: "tableaux",
+            worksCountOne: "tableau",
             emptyWorks: "Aucune œuvre publiée pour le moment."
         },
         news: {
@@ -216,7 +220,9 @@ export const translations = {
         artists: {
             kicker: "Collective",
             title: "The artists",
-            text: "Portrait, biography, specialty and works of each painter.",
+            text: "Each painter in the collective, their gaze and their material.",
+            count: "artists",
+            countOne: "artist",
             view: "View the portrait",
             loading: "Loading artists…",
             missing: "Artist not found.",
@@ -227,6 +233,8 @@ export const translations = {
             contact: "Contact",
             works: "The works",
             worksLead: "Published paintings by",
+            worksCount: "paintings",
+            worksCountOne: "painting",
             emptyWorks: "No published work yet."
         },
         news: {
