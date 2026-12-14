@@ -1,91 +1,155 @@
-import { useEffect, useState } from 'react';
-import { NavLink, Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import { Link, NavLink, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import {
-    LayoutDashboard, Palette, Users, CalendarDays, FileText, Home, Images, Mail, Settings, Shield, Menu, X
+    LayoutDashboard, Palette, FileText, Mail, Settings, Sun, Moon, ChevronDown, LogOut, ArrowUpRight
 } from 'lucide-react';
 import { useContent } from '../contexts/ContentContext';
+import { useAuth } from '../context/AuthContext';
+import { useTheme } from '../context/ThemeContext';
 import { ActivitiesModule, ArtistsModule, ArtworksModule } from './CatalogModules';
 import {
     DashboardModule, HomeModule, MediaModule, MessagesModule, PagesModule, SettingsModule, UsersModule
 } from './SiteModules';
 import './admin.css';
 
-const LINKS = [
+const NAV = [
     { to: '/admin', end: true, label: 'Tableau de bord', icon: LayoutDashboard },
-    { to: '/admin/oeuvres', label: 'Œuvres', icon: Palette },
-    { to: '/admin/artistes', label: 'Artistes', icon: Users },
-    { to: '/admin/activites', label: 'Activités', icon: CalendarDays },
-    { to: '/admin/pages', label: 'Pages', icon: FileText },
-    { to: '/admin/accueil', label: 'Accueil', icon: Home },
-    { to: '/admin/medias', label: 'Médias', icon: Images },
+    {
+        id: 'catalogue',
+        label: 'Catalogue',
+        icon: Palette,
+        items: [
+            { to: '/admin/oeuvres', label: 'Œuvres' },
+            { to: '/admin/artistes', label: 'Artistes' },
+            { to: '/admin/activites', label: 'Activités' }
+        ]
+    },
+    {
+        id: 'edition',
+        label: 'Édition',
+        icon: FileText,
+        items: [
+            { to: '/admin/accueil', label: 'Accueil' },
+            { to: '/admin/pages', label: 'Pages' },
+            { to: '/admin/medias', label: 'Médias' }
+        ]
+    },
     { to: '/admin/messages', label: 'Messages', icon: Mail },
-    { to: '/admin/parametres', label: 'Paramètres', icon: Settings, adminOnly: true },
-    { to: '/admin/utilisateurs', label: 'Utilisateurs', icon: Shield, adminOnly: true }
+    {
+        id: 'reglages',
+        label: 'Réglages',
+        icon: Settings,
+        adminOnly: true,
+        items: [
+            { to: '/admin/parametres', label: 'Paramètres' },
+            { to: '/admin/utilisateurs', label: 'Utilisateurs' }
+        ]
+    }
 ];
 
-function AdminLogin() {
-    const { login } = useContent();
-    const [email, setEmail] = useState('admin@elikia-arts.com');
-    const [password, setPassword] = useState('');
-    const [error, setError] = useState('');
-
-    const submit = (event) => {
-        event.preventDefault();
-        const ok = login(email, password);
-        setError(ok ? '' : 'Ces identifiants ne correspondent pas.');
-    };
+function ThemeButton() {
+    const { isDarkMode, toggleTheme } = useTheme();
 
     return (
-        <main className="admin-login">
-            <form onSubmit={submit}>
-                <p className="admin-kicker">Elikia Arts</p>
-                <h1>Espace du collectif</h1>
-                <p>Cette entrée est locale, en attendant le serveur. Elle sert à préparer le catalogue et les textes.</p>
-                <label>
-                    E-mail
-                    <input type="email" value={email} onChange={(event) => setEmail(event.target.value)} required />
-                </label>
-                <label>
-                    Mot de passe
-                    <input type="password" value={password} onChange={(event) => setPassword(event.target.value)} required />
-                </label>
-                {error ? <p className="field-error">{error}</p> : null}
-                <button type="submit">Entrer</button>
-                <p className="login-hint">Accès de travail : admin@elikia-arts.com · elikia-arts</p>
-            </form>
-        </main>
+        <button type="button" className="admin-theme" onClick={toggleTheme} aria-label="Changer de thème">
+            {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+        </button>
     );
 }
 
 function AdminShell() {
     const { session, logout, persistError } = useContent();
-    const [open, setOpen] = useState(false);
-    const links = LINKS.filter((item) => !item.adminOnly || session?.role === 'admin');
+    const { logout: signOutSite } = useAuth();
+    const { pathname } = useLocation();
+    const [openMenu, setOpenMenu] = useState(null);
+    const isWide = () => window.matchMedia('(min-width: 860px)').matches;
+    const entries = NAV.filter((item) => !item.adminOnly || session?.role === 'admin');
+
+    useEffect(() => {
+        if (!isWide()) {
+            setOpenMenu(null);
+            return;
+        }
+        const current = entries.find((item) => item.items?.some((link) => pathname === link.to));
+        setOpenMenu(current?.id || null);
+    }, [pathname]);
+
+    useEffect(() => {
+        if (!openMenu || isWide()) return undefined;
+        const close = (event) => {
+            if (!event.target.closest('.admin-group')) setOpenMenu(null);
+        };
+        document.addEventListener('pointerdown', close);
+        return () => document.removeEventListener('pointerdown', close);
+    }, [openMenu]);
+
+    const here = (to) => pathname === to;
 
     return (
         <div className="admin-shell">
-            <button type="button" className="admin-menu" onClick={() => setOpen(true)} aria-label="Ouvrir le menu">
-                <Menu size={22} />
-            </button>
-            <aside className={open ? 'open' : ''}>
-                <div className="admin-brand">
-                    <span>Elikia</span>
-                    <button type="button" className="admin-close" onClick={() => setOpen(false)} aria-label="Fermer le menu"><X size={20} /></button>
-                </div>
+            <aside>
+                <Link to="/admin" className="admin-brand">
+                    <span className="admin-mark">E</span>
+                    <span className="admin-word">
+                        <p className="admin-kicker">Collectif</p>
+                        Elikia
+                    </span>
+                </Link>
                 <nav>
-                    {links.map((item) => (
-                        <NavLink key={item.to} to={item.to} end={item.end} onClick={() => setOpen(false)}>
-                            <item.icon size={18} />
-                            {item.label}
-                        </NavLink>
-                    ))}
+                    {entries.map((item) => {
+                        if (!item.items) {
+                            return (
+                                <NavLink key={item.to} to={item.to} end={item.end} className="admin-direct">
+                                    <item.icon size={18} />
+                                    <span>{item.label}</span>
+                                </NavLink>
+                            );
+                        }
+                        const current = item.items.some((link) => here(link.to));
+                        const open = openMenu === item.id;
+                        return (
+                            <div key={item.id} className={open ? 'admin-group is-open' : 'admin-group'}>
+                                <button
+                                    type="button"
+                                    className={current ? 'is-current' : ''}
+                                    aria-expanded={open}
+                                    onClick={() => setOpenMenu(open ? null : item.id)}
+                                >
+                                    <item.icon size={18} />
+                                    <span>{item.label}</span>
+                                    <ChevronDown size={15} className="admin-chevron" />
+                                </button>
+                                <div className="admin-sub">
+                                    {item.items.map((link) => (
+                                        <NavLink
+                                            key={link.to}
+                                            to={link.to}
+                                            onClick={() => { if (!isWide()) setOpenMenu(null); }}
+                                        >
+                                            {link.label}
+                                        </NavLink>
+                                    ))}
+                                </div>
+                            </div>
+                        );
+                    })}
                 </nav>
                 <footer>
                     <p>{session?.name}</p>
-                    <button type="button" onClick={logout}>Quitter</button>
+                    <span>{session?.role === 'admin' ? 'Administrateur' : 'Éditeur'}</span>
+                    <div className="admin-foot-actions">
+                        <ThemeButton />
+                        <Link to="/" className="admin-site-link" aria-label="Voir le site">
+                            <ArrowUpRight size={18} />
+                            <span>Voir le site</span>
+                        </Link>
+                        <button type="button" onClick={() => { logout(); signOutSite(); }} aria-label="Quitter">
+                            <LogOut size={16} />
+                            <span>Quitter</span>
+                        </button>
+                    </div>
                 </footer>
             </aside>
-            {open ? <button type="button" className="admin-backdrop" aria-label="Fermer" onClick={() => setOpen(false)} /> : null}
             <div className="admin-content">
                 {persistError ? <p className="persist-error">{persistError}</p> : null}
                 <Routes>
@@ -106,13 +170,30 @@ function AdminShell() {
 }
 
 export default function AdminApp() {
-    const { session } = useContent();
+    const { session, openSession, users } = useContent();
+    const { currentUser } = useAuth();
 
-    useEffect(() => {
+    useLayoutEffect(() => {
         document.body.classList.add('is-admin');
         return () => document.body.classList.remove('is-admin');
     }, []);
 
-    if (!session) return <AdminLogin />;
+    useEffect(() => {
+        if (session || currentUser?.role !== 'admin') return;
+        const known = users.find((item) => item.email === currentUser.email);
+        openSession(known
+            ? { id: known.id, name: known.name, email: known.email, role: 'admin' }
+            : {
+                id: currentUser.uid,
+                name: currentUser.displayName || currentUser.name || 'Administration',
+                email: currentUser.email,
+                role: 'admin'
+            });
+    }, [session, currentUser]);
+
+    if (!session) {
+        if (currentUser?.role === 'admin') return null;
+        return <Navigate to="/login" state={{ from: { pathname: '/admin' } }} replace />;
+    }
     return <AdminShell />;
 }

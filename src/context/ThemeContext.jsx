@@ -1,12 +1,13 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useLayoutEffect } from 'react';
 
 const ThemeContext = createContext();
 
 export const ThemeProvider = ({ children }) => {
     const [isDarkMode, setIsDarkMode] = useState(false);
 
-    useEffect(() => {
-        document.body.className = isDarkMode ? 'dark-theme' : 'light-theme';
+    useLayoutEffect(() => {
+        document.body.classList.toggle('dark-theme', isDarkMode);
+        document.body.classList.toggle('light-theme', !isDarkMode);
     }, [isDarkMode]);
 
     const toggleTheme = () => setIsDarkMode(!isDarkMode);

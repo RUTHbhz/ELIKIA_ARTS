@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { useContent } from '../contexts/ContentContext';
 import './Auth.css';
 
 const Login = () => {
@@ -10,10 +11,13 @@ const Login = () => {
     const [loading, setLoading] = useState(false);
 
     const { login } = useAuth();
+    const { login: openBackoffice, openSession, users } = useContent();
     const navigate = useNavigate();
     const location = useLocation();
 
-    const from = location.state?.from?.pathname || '/';
+    const from = location.state?.from?.pathname || '';
+
+    const clientDestination = from && from !== '/' && from !== '/admin' && from !== '/login' ? from : '/profile';
 
     const handleSubmit = async (e) => {
         e.preventDefault();
@@ -21,28 +25,40 @@ const Login = () => {
         setLoading(true);
 
         try {
-            const userCredential = await login(email, password);
-            console.log("Login successful, checking role...");
+            const staff = openBackoffice(email, password);
+            if (staff) {
+                navigate(staff.role === 'admin' || staff.role === 'editeur' ? '/admin' : '/profile', { replace: true });
+                return;
+            }
 
-            // We need to wait a tiny bit for AuthContext to update current user with doc data
-            // Or we check manually here to be faster for redirection
+            const userCredential = await login(email, password);
             const { doc, getDoc } = await import('firebase/firestore');
             const { db } = await import('../config/firebase');
             const userDoc = await getDoc(doc(db, 'users', userCredential.user.uid));
+            const role = userDoc.exists() ? userDoc.data().role : 'client';
 
-            if (userDoc.exists() && userDoc.data().role === 'admin') {
+            if (role === 'admin') {
+                const known = users.find((item) => item.email === email.trim());
+                openSession(known
+                    ? { id: known.id, name: known.name, email: known.email, role: 'admin' }
+                    : {
+                        id: userCredential.user.uid,
+                        name: userCredential.user.displayName || 'Administration',
+                        email: userCredential.user.email,
+                        role: 'admin'
+                    });
                 navigate('/admin', { replace: true });
-            } else if (userDoc.exists() && userDoc.data().role === 'livreur') {
+            } else if (role === 'livreur') {
                 navigate('/delivery', { replace: true });
             } else {
-                navigate(from, { replace: true });
+                navigate(clientDestination, { replace: true });
             }
         } catch (err) {
             console.error("Login error:", err);
             setError('Échec de la connexion. Vérifiez vos identifiants.');
+        } finally {
+            setLoading(false);
         }
-
-        setLoading(false);
     };
 
     return (

@@ -12,9 +12,16 @@ import './Navbar.css';
 const Navbar = () => {
     const { cartCount, setIsCartOpen } = useCart();
     const { currentUser, logout } = useAuth();
-    const { settings } = useContent();
+    const { settings, session, logout: endStaff } = useContent();
     const { lang, setLang, t } = useLanguage();
     const [isMenuOpen, setIsMenuOpen] = useState(false);
+    const isAdmin = currentUser?.role === 'admin' || session?.role === 'admin' || session?.role === 'editeur';
+    const isCourier = currentUser?.role === 'livreur';
+    const leave = () => {
+        logout();
+        endStaff();
+        setIsMenuOpen(false);
+    };
 
     return (
         <nav className="navbar glass">
@@ -25,12 +32,13 @@ const Navbar = () => {
                 </div>
 
                 <div className={`nav-links ${isMenuOpen ? 'mobile-open' : ''}`}>
-                    {currentUser?.role === 'admin' ? (
+                    {isAdmin ? (
                         <>
-                            <Link to="/admin" onClick={() => setIsMenuOpen(false)}>Dashboard Admin</Link>
-                            <Link to="/admin" onClick={() => setIsMenuOpen(false)}>Gestion BDD</Link>
+                            <Link to="/admin" onClick={() => setIsMenuOpen(false)}>Backoffice</Link>
+                            <NavLink to="/" end onClick={() => setIsMenuOpen(false)}>{t.nav.home}</NavLink>
+                            <NavLink to="/gallery" onClick={() => setIsMenuOpen(false)}>{t.nav.gallery}</NavLink>
                         </>
-                    ) : currentUser?.role === 'livreur' ? (
+                    ) : isCourier ? (
                         <>
                             <Link to="/delivery" onClick={() => setIsMenuOpen(false)}>Dashboard Livreur</Link>
                             <Link to="/journal" onClick={() => setIsMenuOpen(false)}>Histoires</Link>
@@ -53,23 +61,21 @@ const Navbar = () => {
                     </div>
                     <ThemeToggle />
 
-                    {currentUser ? (
-                        currentUser.role === 'admin' ? (
-                            <button onClick={() => { logout(); setIsMenuOpen(false); }} className="btn-logout-nav">
-                                Déconnexion
-                            </button>
-                        ) : (
-                            <Link to="/profile" className="user-icon" aria-label="Mon Profil">
-                                <User size={22} />
-                            </Link>
-                        )
+                    {isAdmin ? (
+                        <button onClick={leave} className="btn-logout-nav">
+                            Déconnexion
+                        </button>
+                    ) : currentUser ? (
+                        <Link to="/profile" className="user-icon" aria-label="Mon Profil">
+                            <User size={22} />
+                        </Link>
                     ) : (
                         <Link to="/login" className="btn-login-nav">
                             Connexion
                         </Link>
                     )}
 
-                    {currentUser?.role !== 'admin' && currentUser?.role !== 'livreur' && (
+                    {!isAdmin && !isCourier && (
                         <button className="cart-icon" onClick={() => setIsCartOpen(true)}>
                             <ShoppingBag size={22} />
                             {cartCount > 0 && <span className="cart-count">{cartCount}</span>}

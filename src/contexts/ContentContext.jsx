@@ -80,11 +80,17 @@ export const ContentProvider = ({ children }) => {
             publishedActivities,
             login(email, password) {
                 const user = state.users.find((item) => item.email === email.trim() && item.password === password);
-                if (!user) return false;
+                if (!user) return null;
                 const next = { id: user.id, name: user.name, email: user.email, role: user.role };
                 sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));
                 setSession(next);
-                return true;
+                return next;
+            },
+            openSession(user) {
+                const next = { id: user.id, name: user.name, email: user.email, role: user.role };
+                sessionStorage.setItem(SESSION_KEY, JSON.stringify(next));
+                setSession(next);
+                return next;
             },
             logout() {
                 sessionStorage.removeItem(SESSION_KEY);

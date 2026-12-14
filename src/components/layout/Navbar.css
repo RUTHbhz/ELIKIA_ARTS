@@ -206,7 +206,7 @@
 }
 
 @media (max-width: 640px) {
-    body {
+    body:not(.is-admin) {
         padding-top: 68px;
     }
 
